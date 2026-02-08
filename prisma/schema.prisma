@@ -1,0 +1,653 @@
+// Equator Platform - Database Schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ============================================
+// USER MANAGEMENT & AUTHENTICATION
+// ============================================
+
+enum UserRole {
+  BUSINESS
+  CREATOR
+  ADMIN
+}
+
+enum OnboardingStatus {
+  INCOMPLETE
+  COMPLETED
+}
+
+model User {
+  id                String            @id @default(cuid())
+  email             String            @unique
+  password          String
+  role              UserRole
+  onboardingStatus  OnboardingStatus  @default(INCOMPLETE)
+
+  // Profile Information
+  name              String
+  businessName      String?
+  location          String?
+  category          String?
+  whatsapp          String?
+  instagram         String?
+  brandTone         String?
+  targetAudience    String?
+
+  // Settings
+  theme             String            @default("dark")
+  emailNotifications Boolean          @default(true)
+  smsNotifications  Boolean           @default(true)
+
+  // Relationships
+  products          Product[]
+  campaigns         Campaign[]
+  creatorProfile    CreatorProfile?
+  conversations     Conversation[]
+  orders            Order[]
+  notifications     Notification[]
+  analytics         Analytics[]
+
+  createdAt         DateTime          @default(now())
+  updatedAt         DateTime          @updatedAt
+
+  @@index([email])
+  @@index([role])
+}
+
+// ============================================
+// CREATOR PROFILES & MATCHING
+// ============================================
+
+enum CreatorStatus {
+  PENDING
+  ACTIVE
+  SUSPENDED
+  REJECTED
+}
+
+model CreatorProfile {
+  id                String            @id @default(cuid())
+  userId            String            @unique
+  user              User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  // Creator Stats
+  followers         Int               @default(0)
+  engagementRate    Float             @default(0)
+  averageViews      Int               @default(0)
+  totalEarnings     Float             @default(0)
+  monthlyEarnings   Float             @default(0)
+
+  // Profile Details
+  bio               String?
+  categories        String[]
+  audienceDemographics Json?          // {age: {18-24: 40%, 25-34: 35%}, gender: {male: 45%, female: 55%}}
+  contentStyle      String[]          // ["lifestyle", "educational", "entertainment"]
+  platforms         Json?             // {instagram: {...}, youtube: {...}}
+
+  // Verification & Trust
+  status            CreatorStatus     @default(PENDING)
+  verificationLevel String            @default("basic") // basic, verified, premium
+  kycVerified       Boolean           @default(false)
+  creatorScore      Float             @default(0)      // 0-100 score
+
+  // Performance Metrics
+  totalCampaigns    Int               @default(0)
+  completedCampaigns Int              @default(0)
+  averageRating     Float             @default(0)
+
+  // Relationships
+  matches           CreatorMatch[]
+  campaigns         CampaignCreator[]
+  briefs            CreatorBrief[]
+  earnings          Earning[]
+
+  createdAt         DateTime          @default(now())
+  updatedAt         DateTime          @updatedAt
+
+  @@index([status])
+  @@index([creatorScore])
+}
+
+// ============================================
+// PRODUCTS & INVENTORY
+// ============================================
+
+enum ProductStatus {
+  ACTIVE
+  OUT_OF_STOCK
+  DISCONTINUED
+}
+
+model Product {
+  id                String            @id @default(cuid())
+  userId            String
+  user              User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  // Basic Info
+  name              String
+  description       String
+  category          String
+  imageUrl          String
+
+  // Pricing
+  price             Float
+  discountPrice     Float?
+  currency          String            @default("INR")
+
+  // Inventory
+  stock             Int               @default(0)
+  lowStockThreshold Int               @default(10)
+  status            ProductStatus     @default(ACTIVE)
+
+  // Performance Metrics
+  views             Int               @default(0)
+  clicks            Int               @default(0)
+  inquiries         Int               @default(0)
+  sales             Int               @default(0)
+  revenue           Float             @default(0)
+  rating            Float             @default(0)
+
+  // SEO & Discovery
+  tags              String[]
+  isTrending        Boolean           @default(false)
+  isOrganic         Boolean           @default(false)
+  isHandmade        Boolean           @default(false)
+
+  // Relationships
+  campaigns         Campaign[]
+  orders            Order[]
+  analytics         ProductAnalytics[]
+
+  createdAt         DateTime          @default(now())
+  updatedAt         DateTime          @updatedAt
+
+  @@index([userId])
+  @@index([category])
+  @@index([status])
+  @@index([isTrending])
+}
+
+// ============================================
+// CAMPAIGNS & CREATOR MATCHING
+// ============================================
+
+enum CampaignStatus {
+  DRAFT
+  UPCOMING
+  RUNNING
+  PAUSED
+  COMPLETED
+  CANCELLED
+}
+
+model Campaign {
+  id                String            @id @default(cuid())
+  userId            String
+  user              User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  productId         String
+  product           Product           @relation(fields: [productId], references: [id])
+
+  // Campaign Details
+  name              String
+  description       String?
+  status            CampaignStatus    @default(DRAFT)
+  budget            Float
+  commission        Float             @default(15) // Percentage
+
+  // Timeline
+  startDate         DateTime
+  endDate           DateTime
+
+  // Performance Metrics
+  views             Int               @default(0)
+  clicks            Int               @default(0)
+  conversions       Int               @default(0)
+  sales             Int               @default(0)
+  revenue           Float             @default(0)
+  roi               Float             @default(0)
+
+  // Targeting
+  targetAudience    Json?
+  targetLocations   String[]
+
+  // Relationships
+  creators          CampaignCreator[]
+  briefs            CreatorBrief[]
+  analytics         CampaignAnalytics[]
+
+  createdAt         DateTime          @default(now())
+  updatedAt         DateTime          @updatedAt
+
+  @@index([userId])
+  @@index([productId])
+  @@index([status])
+  @@index([startDate])
+}
+
+// ============================================
+// CREATOR-CAMPAIGN RELATIONSHIPS
+// ============================================
+
+enum MatchStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  ACTIVE
+  COMPLETED
+}
+
+model CreatorMatch {
+  id                String            @id @default(cuid())
+  creatorId         String
+  creator           CreatorProfile    @relation(fields: [creatorId], references: [id], onDelete: Cascade)
+  businessUserId    String
+
+  // Match Details
+  matchScore        Float             // 0-100
+  status            MatchStatus       @default(PENDING)
+  estimatedEarnings Float
+  estimatedReach    Int
+
+  // AI Insights
+  matchReasons      String[]          // ["High engagement in fashion", "Similar audience demographics"]
+  audienceOverlap   Float             // Percentage
+
+  createdAt         DateTime          @default(now())
+  updatedAt         DateTime          @updatedAt
+
+  @@index([creatorId])
+  @@index([businessUserId])
+  @@index([status])
+}
+
+model CampaignCreator {
+  id                String            @id @default(cuid())
+  campaignId        String
+  campaign          Campaign          @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  creatorId         String
+  creator           CreatorProfile    @relation(fields: [creatorId], references: [id], onDelete: Cascade)
+
+  // Status & Performance
+  status            MatchStatus       @default(PENDING)
+  joinedAt          DateTime?
+  completedAt       DateTime?
+
+  // Metrics
+  views             Int               @default(0)
+  clicks            Int               @default(0)
+  sales             Int               @default(0)
+  earnings          Float             @default(0)
+
+  createdAt         DateTime          @default(now())
+  updatedAt         DateTime          @updatedAt
+
+  @@unique([campaignId, creatorId])
+  @@index([campaignId])
+  @@index([creatorId])
+}
+
+model CreatorBrief {
+  id                String            @id @default(cuid())
+  campaignId        String
+  campaign          Campaign          @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  creatorId         String
+  creator           CreatorProfile    @relation(fields: [creatorId], references: [id], onDelete: Cascade)
+
+  // Brief Content
+  title             String
+  description       String
+  contentType       String            // "post", "story", "reel", "video"
+  platform          String            // "instagram", "youtube", "whatsapp"
+
+  // Requirements
+  keyMessages       String[]
+  hashtags          String[]
+  dos               String[]
+  donts             String[]
+
+  // Deliverables
+  deadline          DateTime
+  isCompleted       Boolean           @default(false)
+  contentUrl        String?
+
+  createdAt         DateTime          @default(now())
+  updatedAt         DateTime          @updatedAt
+
+  @@index([campaignId])
+  @@index([creatorId])
+}
+
+// ============================================
+// CONVERSATIONS & MESSAGING
+// ============================================
+
+enum ConversationPlatform {
+  WHATSAPP
+  INSTAGRAM
+  EMAIL
+}
+
+enum ConversationStatus {
+  OPEN
+  CLOSED
+  AI_HANDLED
+  HUMAN_REQUIRED
+}
+
+model Conversation {
+  id                String               @id @default(cuid())
+  userId            String
+  user              User                 @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  // Customer Info
+  customerName      String
+  customerContact   String               // Phone or Instagram handle
+  customerAvatar    String?
+  platform          ConversationPlatform
+
+  // Conversation Details
+  status            ConversationStatus   @default(OPEN)
+  isUnread          Boolean              @default(true)
+  aiHandled         Boolean              @default(false)
+  aiConfidence      Float?               // 0-100
+
+  // Context
+  productContext    String?              // Product being discussed
+  campaignContext   String?              // Campaign source
+
+  // Relationships
+  messages          Message[]
+
+  lastMessageAt     DateTime             @default(now())
+  createdAt         DateTime             @default(now())
+  updatedAt         DateTime             @updatedAt
+
+  @@index([userId])
+  @@index([platform])
+  @@index([status])
+  @@index([lastMessageAt])
+}
+
+enum MessageSender {
+  CUSTOMER
+  AI
+  BUSINESS
+}
+
+model Message {
+  id                String            @id @default(cuid())
+  conversationId    String
+  conversation      Conversation      @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+
+  // Message Content
+  sender            MessageSender
+  content           String
+
+  // Metadata
+  isRead            Boolean           @default(false)
+  confidence        Float?            // For AI messages
+  intent            String?           // "inquiry", "pricing", "availability", "complaint"
+
+  createdAt         DateTime          @default(now())
+
+  @@index([conversationId])
+  @@index([createdAt])
+}
+
+// ============================================
+// ORDERS & PAYMENTS
+// ============================================
+
+enum OrderStatus {
+  PENDING
+  CONFIRMED
+  PROCESSING
+  SHIPPED
+  DELIVERED
+  CANCELLED
+  REFUNDED
+}
+
+enum PaymentStatus {
+  PENDING
+  COMPLETED
+  FAILED
+  REFUNDED
+}
+
+model Order {
+  id                String            @id @default(cuid())
+  userId            String
+  user              User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+  productId         String
+  product           Product           @relation(fields: [productId], references: [id])
+
+  // Order Details
+  orderNumber       String            @unique
+  quantity          Int
+  totalAmount       Float
+  currency          String            @default("INR")
+
+  // Customer Info
+  customerName      String
+  customerContact   String
+  customerAddress   String?
+
+  // Status
+  orderStatus       OrderStatus       @default(PENDING)
+  paymentStatus     PaymentStatus     @default(PENDING)
+
+  // Payment Details
+  paymentId         String?
+  paymentMethod     String?
+  razorpayOrderId   String?
+  razorpayPaymentId String?
+
+  // Creator Attribution
+  creatorId         String?
+  creatorCommission Float             @default(0)
+
+  // Tracking
+  trackingNumber    String?
+  shippedAt         DateTime?
+  deliveredAt       DateTime?
+
+  createdAt         DateTime          @default(now())
+  updatedAt         DateTime          @updatedAt
+
+  @@index([userId])
+  @@index([productId])
+  @@index([orderStatus])
+  @@index([createdAt])
+}
+
+// ============================================
+// EARNINGS & PAYOUTS
+// ============================================
+
+enum PayoutStatus {
+  PENDING
+  PROCESSING
+  COMPLETED
+  FAILED
+}
+
+model Earning {
+  id                String            @id @default(cuid())
+  creatorId         String
+  creator           CreatorProfile    @relation(fields: [creatorId], references: [id], onDelete: Cascade)
+
+  // Earning Details
+  amount            Float
+  currency          String            @default("INR")
+  source            String            // "campaign_commission", "referral", "bonus"
+
+  // Reference
+  campaignId        String?
+  orderId           String?
+
+  // Payout
+  payoutStatus      PayoutStatus      @default(PENDING)
+  payoutDate        DateTime?
+  payoutMethod      String?           // "upi", "bank_transfer"
+  payoutReference   String?
+
+  createdAt         DateTime          @default(now())
+  updatedAt         DateTime          @updatedAt
+
+  @@index([creatorId])
+  @@index([payoutStatus])
+  @@index([createdAt])
+}
+
+// ============================================
+// NOTIFICATIONS
+// ============================================
+
+enum NotificationType {
+  CAMPAIGN
+  CREATOR_MATCH
+  SALE
+  PAYMENT
+  MESSAGE
+  SYSTEM
+}
+
+model Notification {
+  id                String            @id @default(cuid())
+  userId            String
+  user              User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  // Notification Content
+  type              NotificationType
+  title             String
+  message           String
+  icon              String?
+  actionUrl         String?
+
+  // Status
+  isRead            Boolean           @default(false)
+  isPinned          Boolean           @default(false)
+
+  // Metadata
+  metadata          Json?
+
+  createdAt         DateTime          @default(now())
+
+  @@index([userId])
+  @@index([isRead])
+  @@index([createdAt])
+}
+
+// ============================================
+// ANALYTICS & INSIGHTS
+// ============================================
+
+model Analytics {
+  id                String            @id @default(cuid())
+  userId            String
+  user              User              @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  // Date Range
+  date              DateTime
+  period            String            // "daily", "weekly", "monthly"
+
+  // Revenue Metrics
+  revenue           Float             @default(0)
+  orders            Int               @default(0)
+  averageOrderValue Float             @default(0)
+
+  // Traffic Metrics
+  views             Int               @default(0)
+  clicks            Int               @default(0)
+  conversions       Int               @default(0)
+  conversionRate    Float             @default(0)
+
+  // Creator Metrics
+  activeCreators    Int               @default(0)
+  newCreators       Int               @default(0)
+
+  // Conversation Metrics
+  conversations     Int               @default(0)
+  aiHandledRate     Float             @default(0)
+  avgResponseTime   Float             @default(0)
+
+  createdAt         DateTime          @default(now())
+
+  @@unique([userId, date, period])
+  @@index([userId])
+  @@index([date])
+}
+
+model ProductAnalytics {
+  id                String            @id @default(cuid())
+  productId         String
+  product           Product           @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  date              DateTime
+  views             Int               @default(0)
+  clicks            Int               @default(0)
+  sales             Int               @default(0)
+  revenue           Float             @default(0)
+
+  createdAt         DateTime          @default(now())
+
+  @@unique([productId, date])
+  @@index([productId])
+  @@index([date])
+}
+
+model CampaignAnalytics {
+  id                String            @id @default(cuid())
+  campaignId        String
+  campaign          Campaign          @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+
+  date              DateTime
+  views             Int               @default(0)
+  clicks            Int               @default(0)
+  conversions       Int               @default(0)
+  sales             Int               @default(0)
+  revenue           Float             @default(0)
+
+  createdAt         DateTime          @default(now())
+
+  @@unique([campaignId, date])
+  @@index([campaignId])
+  @@index([date])
+}
+
+// ============================================
+// AI INSIGHTS & RECOMMENDATIONS
+// ============================================
+
+model AIInsight {
+  id                String            @id @default(cuid())
+  userId            String
+
+  // Insight Details
+  type              String            // "trending_product", "creator_match", "price_optimization", "seasonal_trend"
+  title             String
+  description       String
+  confidence        Float             // 0-100
+
+  // Data
+  data              Json
+
+  // Status
+  isRead            Boolean           @default(false)
+  isDismissed       Boolean           @default(false)
+
+  expiresAt         DateTime?
+  createdAt         DateTime          @default(now())
+
+  @@index([userId])
+  @@index([type])
+  @@index([createdAt])
+}
