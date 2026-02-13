@@ -3,55 +3,55 @@
 import {
   Megaphone,
   Users,
-  Package,
-  MessageSquare,
   BarChart3,
   Sparkles,
+  CalendarDays,
+  Bot,
 } from 'lucide-react';
 
 interface QuickAction {
   icon: React.ReactNode;
   label: string;
   query: string;
-  color: string;
+  iconColor: string;
 }
 
 const quickActions: QuickAction[] = [
   {
-    icon: <Megaphone className="w-5 h-5" />,
+    icon: <Megaphone className="w-3.5 h-3.5" />,
     label: 'Launch Campaign',
     query: 'Help me launch a new campaign for my product',
-    color: 'from-pink-500/20 to-rose-500/20 text-pink-400',
+    iconColor: 'text-pink-500',
   },
   {
-    icon: <Users className="w-5 h-5" />,
+    icon: <Users className="w-3.5 h-3.5" />,
     label: 'Find Creators',
     query: 'Find creators that match my brand',
-    color: 'from-violet-500/20 to-purple-500/20 text-violet-400',
+    iconColor: 'text-violet-500',
   },
   {
-    icon: <Package className="w-5 h-5" />,
-    label: 'Add Product',
-    query: 'I want to add a new product',
-    color: 'from-blue-500/20 to-cyan-500/20 text-blue-400',
-  },
-  {
-    icon: <MessageSquare className="w-5 h-5" />,
-    label: 'Reply to Messages',
-    query: 'Help me reply to my customer messages',
-    color: 'from-emerald-500/20 to-teal-500/20 text-emerald-400',
-  },
-  {
-    icon: <BarChart3 className="w-5 h-5" />,
-    label: 'View Analytics',
+    icon: <BarChart3 className="w-3.5 h-3.5" />,
+    label: 'Analytics',
     query: 'How are my campaigns doing?',
-    color: 'from-amber-500/20 to-orange-500/20 text-amber-400',
+    iconColor: 'text-amber-500',
   },
   {
-    icon: <Sparkles className="w-5 h-5" />,
-    label: 'Get Insights',
+    icon: <CalendarDays className="w-3.5 h-3.5" />,
+    label: 'Content Calendar',
+    query: 'Create a social media content calendar',
+    iconColor: 'text-blue-500',
+  },
+  {
+    icon: <Bot className="w-3.5 h-3.5" />,
+    label: 'Auto-Reply',
+    query: 'Help me reply to my customer messages',
+    iconColor: 'text-emerald-500',
+  },
+  {
+    icon: <Sparkles className="w-3.5 h-3.5" />,
+    label: 'AI Insights',
     query: 'Give me actionable insights for my business',
-    color: 'from-indigo-500/20 to-blue-500/20 text-indigo-400',
+    iconColor: 'text-indigo-500',
   },
 ];
 
@@ -61,22 +61,15 @@ interface QuickActionsProps {
 
 export function QuickActions({ onAction }: QuickActionsProps) {
   return (
-    <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+    <div className="grid grid-cols-2 gap-1.5">
       {quickActions.map((action, idx) => (
         <button
           key={idx}
           onClick={() => onAction(action.query)}
-          className={`
-            flex flex-col items-center gap-2 p-4 rounded-2xl
-            bg-gradient-to-br ${action.color}
-            border border-border/50 hover:border-border-light
-            hover:scale-[1.02] active:scale-[0.98]
-            transition-all duration-200
-            touch-target
-          `}
+          className="flex items-center gap-2 px-2.5 py-2 rounded-lg text-left hover:bg-bg-tertiary transition-all duration-150 group"
         >
-          {action.icon}
-          <span className="text-xs font-medium text-text-secondary text-center">
+          <span className={`${action.iconColor} shrink-0`}>{action.icon}</span>
+          <span className="text-xs text-text-secondary group-hover:text-text-primary transition-colors truncate">
             {action.label}
           </span>
         </button>

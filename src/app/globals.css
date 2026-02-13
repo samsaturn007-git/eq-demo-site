@@ -1683,6 +1683,34 @@
     }
 }
 
+/* Thinking bar animation - animated equalizer bars for AI processing state */
+@keyframes thinking-bar {
+    0%, 100% {
+        height: 8px;
+        opacity: 0.4;
+    }
+    50% {
+        height: 24px;
+        opacity: 1;
+    }
+}
+
+/* Gradient text animation for thinking state */
+.thinking-gradient-text {
+    background: linear-gradient(90deg, var(--accent-primary), #a855f7, var(--accent-primary));
+    background-size: 200% 100%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    animation: gradient-shift 2s ease-in-out infinite;
+}
+
+@keyframes gradient-shift {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+}
+
 /* Data Streaming Effect */
 .data-stream {
     position: relative;
@@ -2419,4 +2447,963 @@
 .light .message-bubble-user,
 :root.light .message-bubble-user {
     color: #ffffff;
+}
+
+/* AI Message Content Styles */
+.ai-message-content table {
+    font-size: 0.8rem;
+}
+
+.ai-message-content strong {
+    font-weight: 600;
+}
+
+.light .ai-message-content table,
+:root.light .ai-message-content table {
+    border-color: rgba(0, 0, 0, 0.08);
+}
+
+.light .ai-message-content table th,
+:root.light .ai-message-content table th {
+    background: #f0f0f0;
+    color: #404040;
+}
+
+.light .ai-message-content table td,
+:root.light .ai-message-content table td {
+    color: #0f0f0f;
+    border-color: rgba(0, 0, 0, 0.06);
+}
+
+/* ==========================================
+   ENHANCED LIGHT MODE — AI Interface
+   Premium white theme for demo videos
+   ========================================== */
+
+/* AI message bubble — soft elevated card */
+.light .message-bubble-ai,
+:root.light .message-bubble-ai {
+    background: #ffffff;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    color: #0f0f0f;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.02);
+}
+
+/* User message bubble — keep gradient vibrant */
+.light .message-bubble-user,
+:root.light .message-bubble-user {
+    color: #ffffff;
+    box-shadow: 0 2px 8px rgba(219, 0, 112, 0.15);
+}
+
+/* AI content blockquotes */
+.light .ai-message-content .border-l-2,
+:root.light .ai-message-content .border-l-2 {
+    border-color: rgba(219, 0, 112, 0.25);
+    background: rgba(219, 0, 112, 0.04);
+}
+
+/* AI content tables in light mode */
+.light .ai-message-content .overflow-x-auto,
+:root.light .ai-message-content .overflow-x-auto {
+    border-color: rgba(0, 0, 0, 0.06);
+    background: rgba(0, 0, 0, 0.01);
+}
+
+.light .ai-message-content table thead tr,
+:root.light .ai-message-content table thead tr {
+    background: rgba(0, 0, 0, 0.03);
+}
+
+/* Inline code in light mode */
+.light .ai-message-content code,
+:root.light .ai-message-content code {
+    background: rgba(219, 0, 112, 0.06);
+    color: #c00060;
+    border-color: rgba(219, 0, 112, 0.1);
+}
+
+/* Chat input area light mode */
+.light textarea[data-testid="ai-input"],
+.light input[data-testid="ai-input"],
+:root.light textarea[data-testid="ai-input"],
+:root.light input[data-testid="ai-input"] {
+    background: #f8f8f8;
+    border-color: rgba(0, 0, 0, 0.1);
+    color: #0f0f0f;
+}
+
+.light textarea[data-testid="ai-input"]:focus,
+.light input[data-testid="ai-input"]:focus,
+:root.light textarea[data-testid="ai-input"]:focus,
+:root.light input[data-testid="ai-input"]:focus {
+    background: #ffffff;
+    border-color: rgba(219, 0, 112, 0.3);
+    box-shadow: 0 0 0 3px rgba(219, 0, 112, 0.08);
+}
+
+/* Quick action cards in light mode */
+.light .touch-target[class*="bg-gradient-to-br"],
+:root.light .touch-target[class*="bg-gradient-to-br"] {
+    background: #ffffff;
+    border-color: rgba(0, 0, 0, 0.06);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.light .touch-target[class*="bg-gradient-to-br"]:hover,
+:root.light .touch-target[class*="bg-gradient-to-br"]:hover {
+    border-color: rgba(0, 0, 0, 0.1);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+}
+
+/* Stats cards in light mode — use data attribute */
+.light [data-light-card],
+:root.light [data-light-card] {
+    background: #ffffff;
+    border-color: rgba(0, 0, 0, 0.06);
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+/* Conversation history sidebar light — use data attribute */
+.light [data-light-sidebar],
+:root.light [data-light-sidebar] {
+    background: rgba(250, 250, 250, 0.95);
+}
+
+/* Light mode header backdrop */
+.light header.backdrop-blur-xl,
+:root.light header.backdrop-blur-xl {
+    background: rgba(255, 255, 255, 0.9);
+    border-color: rgba(0, 0, 0, 0.06);
+}
+
+/* AI Status badge light — use data attribute */
+.light [data-ai-status],
+:root.light [data-ai-status] {
+    background: rgba(22, 163, 74, 0.06);
+    border-color: rgba(22, 163, 74, 0.12);
+}
+
+/* Suggestion chip light — use data attribute */
+.light [data-suggestion-chip],
+:root.light [data-suggestion-chip] {
+    background: rgba(219, 0, 112, 0.04);
+}
+
+.light [data-suggestion-chip]:hover,
+:root.light [data-suggestion-chip]:hover {
+    background: rgba(219, 0, 112, 0.08);
+}
+
+/* Chat bottom bar light — use data attribute */
+.light [data-chat-bar],
+:root.light [data-chat-bar] {
+    background: rgba(255, 255, 255, 0.92);
+    border-color: rgba(0, 0, 0, 0.06);
+}
+
+/* Thinking indicator light */
+.light .message-bubble-ai .bg-accent-primary,
+:root.light .message-bubble-ai .bg-accent-primary {
+    background-color: #db0070;
+}
+
+/* Login page light mode */
+.light [data-login-page],
+:root.light [data-login-page] {
+    background: linear-gradient(to bottom right, #f8f8fc, #f0f0f8, #f8f8fc) !important;
+}
+
+/* Login page — hide gradient orbs in light mode */
+.light [data-login-page] .blur-\[120px\],
+.light [data-login-page] .blur-\[100px\],
+.light [data-login-page] .blur-\[150px\],
+.light [data-login-page] .blur-\[80px\],
+:root.light [data-login-page] .blur-\[120px\],
+:root.light [data-login-page] .blur-\[100px\],
+:root.light [data-login-page] .blur-\[150px\],
+:root.light [data-login-page] .blur-\[80px\] {
+    opacity: 0.15 !important;
+}
+
+/* Login page — h1 text should be dark */
+.light [data-login-page] h1,
+:root.light [data-login-page] h1 {
+    color: #0f0f0f !important;
+}
+
+/* Login page — preserve gradient text */
+.light [data-login-page] .bg-clip-text,
+:root.light [data-login-page] .bg-clip-text {
+    color: transparent !important;
+    -webkit-text-fill-color: transparent !important;
+}
+
+/* Login page — text-white elements should be dark */
+.light [data-login-page] .text-white,
+:root.light [data-login-page] .text-white {
+    color: #0f0f0f !important;
+}
+
+/* Login page — keep white text on gradient buttons */
+.light [data-login-page] .bg-gradient-to-r .text-white,
+.light [data-login-page] button[type="submit"],
+:root.light [data-login-page] .bg-gradient-to-r .text-white,
+:root.light [data-login-page] button[type="submit"] {
+    color: #ffffff !important;
+}
+
+/* Login page — theme toggle should be dark text in light mode */
+.light [data-login-page] > button[aria-label="Toggle theme"],
+:root.light [data-login-page] > button[aria-label="Toggle theme"] {
+    background: rgba(0, 0, 0, 0.04) !important;
+    border-color: rgba(0, 0, 0, 0.08) !important;
+    color: #6b7280 !important;
+}
+
+.light [data-login-page] > button[aria-label="Toggle theme"]:hover,
+:root.light [data-login-page] > button[aria-label="Toggle theme"]:hover {
+    color: #0f0f0f !important;
+    background: rgba(0, 0, 0, 0.06) !important;
+}
+
+/* Login page — divider line */
+.light [data-login-page] .bg-slate-700,
+.light [data-login-page] .bg-slate-600,
+:root.light [data-login-page] .bg-slate-700,
+:root.light [data-login-page] .bg-slate-600 {
+    background: rgba(0, 0, 0, 0.08) !important;
+}
+
+/* Login page — via-slate-700 gradient divider */
+.light [data-login-page] .via-slate-700,
+:root.light [data-login-page] .via-slate-700 {
+    --tw-gradient-via: rgba(0, 0, 0, 0.1);
+}
+
+/* Login card light — use data attribute */
+.light [data-login-card],
+:root.light [data-login-card] {
+    background: rgba(255, 255, 255, 0.95) !important;
+    border-color: rgba(0, 0, 0, 0.08) !important;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08) !important;
+}
+
+/* Grid pattern — softer in light mode */
+.light [data-login-page] .opacity-20,
+:root.light [data-login-page] .opacity-20 {
+    opacity: 0.05 !important;
+}
+
+.light .text-slate-400,
+:root.light .text-slate-400 {
+    color: #6b7280 !important;
+}
+
+.light .text-slate-300,
+:root.light .text-slate-300 {
+    color: #4b5563 !important;
+}
+
+.light .text-slate-500,
+:root.light .text-slate-500 {
+    color: #9ca3af !important;
+}
+
+/* Login page — social proof stats text */
+.light [data-login-page] .text-2xl.font-bold,
+:root.light [data-login-page] .text-2xl.font-bold {
+    color: #0f0f0f !important;
+}
+
+/* Login page — ring on images */
+.light [data-login-page] .ring-white\/10,
+:root.light [data-login-page] .ring-white\/10 {
+    --tw-ring-color: rgba(0, 0, 0, 0.06) !important;
+}
+
+/* Login input fields light — use data attribute */
+.light [data-login-input],
+:root.light [data-login-input] {
+    background: rgba(243, 244, 246, 0.8) !important;
+    border-color: rgba(0, 0, 0, 0.1) !important;
+    color: #0f0f0f !important;
+}
+
+.light [data-login-input]:focus,
+:root.light [data-login-input]:focus {
+    background: rgba(255, 255, 255, 1) !important;
+    border-color: rgba(219, 0, 112, 0.3) !important;
+    box-shadow: 0 0 0 3px rgba(219, 0, 112, 0.08) !important;
+}
+
+.light .border-slate-700,
+:root.light .border-slate-700 {
+    border-color: rgba(0, 0, 0, 0.08) !important;
+}
+
+/* Login grid pattern softer in light */
+.light .opacity-20[style*="backgroundImage"],
+:root.light .opacity-20[style*="backgroundImage"] {
+    opacity: 0.04 !important;
+}
+
+/* Light mode placeholder */
+.light .placeholder-slate-500::placeholder,
+:root.light .placeholder-slate-500::placeholder {
+    color: #9ca3af !important;
+}
+
+/* ==========================================
+   COMPREHENSIVE LIGHT MODE — AI Mode UI
+   Fixes all semi-transparent grey elements
+   ========================================== */
+
+/* ---- Sidebar ---- */
+.light aside,
+:root.light aside {
+    background: #fafafa !important;
+    border-color: rgba(0, 0, 0, 0.06) !important;
+}
+
+/* Sidebar logo E badge — keep white text on gradient */
+.light aside .bg-gradient-to-br,
+:root.light aside .bg-gradient-to-br {
+    color: #ffffff !important;
+}
+
+/* Sidebar nav items */
+.light aside nav button,
+:root.light aside nav button {
+    color: #404040;
+}
+
+.light aside nav button:hover,
+:root.light aside nav button:hover {
+    background: rgba(0, 0, 0, 0.04) !important;
+    color: #0f0f0f;
+}
+
+/* Active nav item */
+.light aside nav .bg-accent-primary\/10,
+:root.light aside nav .bg-accent-primary\/10 {
+    background: rgba(219, 0, 112, 0.08) !important;
+}
+
+/* Sidebar section labels */
+.light aside .text-text-muted\/60,
+:root.light aside .text-text-muted\/60 {
+    color: #9ca3af !important;
+}
+
+.light aside .text-accent-primary\/60,
+:root.light aside .text-accent-primary\/60 {
+    color: rgba(219, 0, 112, 0.7) !important;
+}
+
+/* Sidebar user section */
+.light aside .border-t,
+:root.light aside .border-t {
+    border-color: rgba(0, 0, 0, 0.06) !important;
+}
+
+/* User avatar — keep white on gradient */
+.light aside .rounded-full.bg-gradient-to-br,
+:root.light aside .rounded-full.bg-gradient-to-br {
+    color: #ffffff !important;
+}
+
+/* New Chat button — keep white text */
+.light aside .bg-accent-primary,
+:root.light aside .bg-accent-primary {
+    color: #ffffff !important;
+}
+
+/* ---- Top header bar ---- */
+.light header,
+:root.light header {
+    background: rgba(255, 255, 255, 0.95) !important;
+    border-color: rgba(0, 0, 0, 0.06) !important;
+}
+
+/* Version badge */
+.light header .bg-bg-secondary\/60,
+:root.light header .bg-bg-secondary\/60 {
+    background: #f0f0f0 !important;
+    border-color: rgba(0, 0, 0, 0.08) !important;
+}
+
+/* System operational text */
+.light header .text-emerald-400\/80,
+:root.light header .text-emerald-400\/80 {
+    color: #16a34a !important;
+}
+
+/* ---- Main chat area ---- */
+
+/* Stat cards in empty state */
+.light .bg-bg-secondary\/50,
+:root.light .bg-bg-secondary\/50 {
+    background: #ffffff !important;
+    border-color: rgba(0, 0, 0, 0.08) !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04) !important;
+}
+
+.light .bg-bg-secondary\/50:hover,
+:root.light .bg-bg-secondary\/50:hover {
+    background: #ffffff !important;
+    border-color: rgba(0, 0, 0, 0.12) !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06) !important;
+}
+
+/* Also target /70 variant */
+.light .bg-bg-secondary\/70,
+:root.light .bg-bg-secondary\/70 {
+    background: #ffffff !important;
+}
+
+/* Stat card labels */
+.light .text-text-muted,
+:root.light .text-text-muted {
+    color: #9ca3af;
+}
+
+/* Emerald change text in stats */
+.light .text-emerald-400,
+:root.light .text-emerald-400 {
+    color: #16a34a !important;
+}
+
+/* ---- Suggested prompt chips ---- */
+.light .bg-bg-secondary\/60,
+:root.light .bg-bg-secondary\/60 {
+    background: #ffffff !important;
+    border-color: rgba(0, 0, 0, 0.08) !important;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03) !important;
+}
+
+.light .bg-bg-secondary\/60:hover,
+:root.light .bg-bg-secondary\/60:hover {
+    background: rgba(219, 0, 112, 0.04) !important;
+    border-color: rgba(219, 0, 112, 0.2) !important;
+}
+
+/* ---- Quick Action cards ---- */
+.light .bg-bg-secondary\/40,
+:root.light .bg-bg-secondary\/40 {
+    background: #ffffff !important;
+    border-color: rgba(0, 0, 0, 0.06) !important;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04) !important;
+}
+
+.light .bg-bg-secondary\/40:hover,
+:root.light .bg-bg-secondary\/40:hover {
+    background: #ffffff !important;
+    border-color: rgba(0, 0, 0, 0.1) !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06) !important;
+}
+
+/* Recent activity cards */
+.light .bg-bg-secondary\/30,
+:root.light .bg-bg-secondary\/30 {
+    background: #ffffff !important;
+    border-color: rgba(0, 0, 0, 0.06) !important;
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03) !important;
+}
+
+/* ---- Icon backgrounds in light mode — keep slightly tinted ---- */
+.light .bg-accent-primary\/10,
+:root.light .bg-accent-primary\/10 {
+    background: rgba(219, 0, 112, 0.08) !important;
+}
+
+.light .bg-pink-500\/15,
+:root.light .bg-pink-500\/15 {
+    background: rgba(236, 72, 153, 0.1) !important;
+}
+
+.light .bg-violet-500\/15,
+:root.light .bg-violet-500\/15 {
+    background: rgba(139, 92, 246, 0.1) !important;
+}
+
+.light .bg-amber-500\/15,
+:root.light .bg-amber-500\/15 {
+    background: rgba(245, 158, 11, 0.1) !important;
+}
+
+.light .bg-blue-500\/15,
+:root.light .bg-blue-500\/15 {
+    background: rgba(59, 130, 246, 0.1) !important;
+}
+
+.light .bg-emerald-500\/15,
+:root.light .bg-emerald-500\/15 {
+    background: rgba(16, 185, 129, 0.1) !important;
+}
+
+.light .bg-indigo-500\/15,
+:root.light .bg-indigo-500\/15 {
+    background: rgba(99, 102, 241, 0.1) !important;
+}
+
+.light .bg-cyan-500\/15,
+:root.light .bg-cyan-500\/15 {
+    background: rgba(6, 182, 212, 0.1) !important;
+}
+
+.light .bg-rose-500\/15,
+:root.light .bg-rose-500\/15 {
+    background: rgba(244, 63, 94, 0.1) !important;
+}
+
+.light .bg-yellow-500\/15,
+:root.light .bg-yellow-500\/15 {
+    background: rgba(234, 179, 8, 0.1) !important;
+}
+
+.light .bg-purple-500\/10,
+:root.light .bg-purple-500\/10 {
+    background: rgba(139, 92, 246, 0.1) !important;
+}
+
+.light .bg-blue-500\/10,
+:root.light .bg-blue-500\/10 {
+    background: rgba(59, 130, 246, 0.1) !important;
+}
+
+.light .bg-emerald-500\/10,
+:root.light .bg-emerald-500\/10 {
+    background: rgba(16, 185, 129, 0.1) !important;
+}
+
+/* ---- Input bar ---- */
+.light [data-chat-bar],
+:root.light [data-chat-bar] {
+    background: rgba(255, 255, 255, 0.95) !important;
+    border-color: rgba(0, 0, 0, 0.06) !important;
+}
+
+.light textarea[data-testid="ai-input"],
+:root.light textarea[data-testid="ai-input"] {
+    background: #f5f5f5 !important;
+    border-color: rgba(0, 0, 0, 0.1) !important;
+    color: #0f0f0f !important;
+}
+
+.light textarea[data-testid="ai-input"]:focus,
+:root.light textarea[data-testid="ai-input"]:focus {
+    background: #ffffff !important;
+    border-color: rgba(219, 0, 112, 0.3) !important;
+    box-shadow: 0 0 0 3px rgba(219, 0, 112, 0.08) !important;
+}
+
+.light textarea[data-testid="ai-input"]::placeholder,
+:root.light textarea[data-testid="ai-input"]::placeholder {
+    color: #9ca3af !important;
+}
+
+/* Send button — keep white text */
+.light .bg-accent-primary,
+:root.light .bg-accent-primary {
+    color: #ffffff !important;
+}
+
+/* Plus button */
+.light .text-text-muted:hover,
+:root.light .text-text-muted:hover {
+    color: #0f0f0f;
+}
+
+/* ---- Conversation history sidebar ---- */
+.light [data-light-sidebar],
+:root.light [data-light-sidebar] {
+    background: #fafafa !important;
+    border-color: rgba(0, 0, 0, 0.06) !important;
+}
+
+/* History sidebar button hover */
+.light .hover\:bg-bg-tertiary\/70:hover,
+:root.light .hover\:bg-bg-tertiary\/70:hover {
+    background: rgba(0, 0, 0, 0.04) !important;
+}
+
+.light .bg-bg-tertiary\/50,
+:root.light .bg-bg-tertiary\/50 {
+    background: #f0f0f0 !important;
+}
+
+.light .bg-bg-tertiary,
+:root.light .bg-bg-tertiary {
+    background: #f0f0f0 !important;
+}
+
+/* ---- Sparkle icon glow — softer in light mode ---- */
+.light .drop-shadow-\[0_0_15px_rgba\(236\,72\,153\,0\.4\)\],
+:root.light .drop-shadow-\[0_0_15px_rgba\(236\,72\,153\,0\.4\)\] {
+    filter: drop-shadow(0 0 10px rgba(219, 0, 112, 0.25)) !important;
+}
+
+/* Animate pulse glow — less aggressive in light */
+.light .animate-pulse-glow,
+:root.light .animate-pulse-glow {
+    opacity: 0.3 !important;
+}
+
+/* ---- AI Thinking gradient text in light mode ---- */
+.light .thinking-gradient-text,
+:root.light .thinking-gradient-text {
+    background: linear-gradient(90deg, #db0070, #7c3aed, #db0070) !important;
+    background-size: 200% 100% !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    background-clip: text !important;
+}
+
+/* ---- Badge colors in light mode ---- */
+.light .bg-emerald-500\/20,
+:root.light .bg-emerald-500\/20 {
+    background: rgba(16, 185, 129, 0.12) !important;
+}
+
+.light .text-emerald-400,
+:root.light .text-emerald-400 {
+    color: #059669 !important;
+}
+
+.light .bg-emerald-500\/10,
+:root.light .bg-emerald-500\/10 {
+    background: rgba(16, 185, 129, 0.08) !important;
+}
+
+/* Confidence match badge */
+.light .text-emerald-400,
+:root.light .text-emerald-400 {
+    color: #059669 !important;
+}
+
+/* ---- Inline action buttons in message bubbles ---- */
+.light .bg-bg-tertiary\/60,
+:root.light .bg-bg-tertiary\/60 {
+    background: #f5f5f5 !important;
+    border-color: rgba(0, 0, 0, 0.08) !important;
+}
+
+.light .bg-bg-tertiary\/60:hover,
+:root.light .bg-bg-tertiary\/60:hover {
+    background: #ebebeb !important;
+    border-color: rgba(0, 0, 0, 0.12) !important;
+}
+
+/* Accent button variant */
+.light .bg-accent-primary\/10,
+:root.light .bg-accent-primary\/10 {
+    background: rgba(219, 0, 112, 0.08) !important;
+}
+
+.light .bg-accent-primary\/20:hover,
+:root.light .bg-accent-primary\/20:hover {
+    background: rgba(219, 0, 112, 0.12) !important;
+}
+
+/* ---- General bg-bg-secondary with hover ---- */
+.light .hover\:bg-bg-secondary\/80:hover,
+:root.light .hover\:bg-bg-secondary\/80:hover {
+    background: #f0f0f0 !important;
+}
+
+.light .hover\:bg-bg-secondary\/60:hover,
+:root.light .hover\:bg-bg-secondary\/60:hover {
+    background: rgba(0, 0, 0, 0.04) !important;
+}
+
+.light .hover\:bg-bg-secondary\/40:hover,
+:root.light .hover\:bg-bg-secondary\/40:hover {
+    background: rgba(0, 0, 0, 0.03) !important;
+}
+
+/* ---- Notification dot — keep visible ---- */
+.light .bg-accent-primary,
+:root.light .bg-accent-primary {
+    background-color: #db0070 !important;
+}
+
+/* ---- Icon colors for light mode — slightly deeper ---- */
+.light .text-pink-400,
+:root.light .text-pink-400 {
+    color: #db2777 !important;
+}
+
+.light .text-violet-400,
+:root.light .text-violet-400 {
+    color: #7c3aed !important;
+}
+
+.light .text-amber-400,
+:root.light .text-amber-400 {
+    color: #d97706 !important;
+}
+
+.light .text-blue-400,
+:root.light .text-blue-400 {
+    color: #2563eb !important;
+}
+
+.light .text-indigo-400,
+:root.light .text-indigo-400 {
+    color: #4f46e5 !important;
+}
+
+.light .text-cyan-400,
+:root.light .text-cyan-400 {
+    color: #0891b2 !important;
+}
+
+.light .text-rose-400,
+:root.light .text-rose-400 {
+    color: #e11d48 !important;
+}
+
+.light .text-yellow-400,
+:root.light .text-yellow-400 {
+    color: #ca8a04 !important;
+}
+
+.light .text-purple-400,
+:root.light .text-purple-400 {
+    color: #7c3aed !important;
+}
+
+/* ---- Borders — clean and subtle in light ---- */
+.light .border-border\/30,
+:root.light .border-border\/30 {
+    border-color: rgba(0, 0, 0, 0.06) !important;
+}
+
+.light .border-border\/40,
+:root.light .border-border\/40 {
+    border-color: rgba(0, 0, 0, 0.08) !important;
+}
+
+.light .border-border\/50,
+:root.light .border-border\/50 {
+    border-color: rgba(0, 0, 0, 0.08) !important;
+}
+
+.light .border-border\/20,
+:root.light .border-border\/20 {
+    border-color: rgba(0, 0, 0, 0.04) !important;
+}
+
+.light .border-border\/25,
+:root.light .border-border\/25 {
+    border-color: rgba(0, 0, 0, 0.06) !important;
+}
+
+/* ---- Keep white text on colored/gradient backgrounds ---- */
+.light .bg-gradient-to-br.from-accent-primary,
+.light .bg-gradient-to-br.from-amber-400,
+.light .rounded-2xl.bg-accent-primary,
+:root.light .bg-gradient-to-br.from-accent-primary,
+:root.light .bg-gradient-to-br.from-amber-400,
+:root.light .rounded-2xl.bg-accent-primary {
+    color: #ffffff !important;
+}
+
+/* Mode toggle button text preservation */
+.light button[aria-label="Send message"],
+:root.light button[aria-label="Send message"] {
+    color: #ffffff !important;
+}
+
+/* ==========================================
+   LIGHT MODE — AI INTERFACE COMPREHENSIVE FIX
+   Ensures all text is legible on white backgrounds
+   ========================================== */
+
+/* --- Opacity-modified muted text: boost visibility --- */
+.light .text-text-muted\/60,
+:root.light .text-text-muted\/60 {
+    color: rgba(107, 114, 128, 0.85) !important;
+}
+
+.light .text-text-muted\/50,
+:root.light .text-text-muted\/50 {
+    color: rgba(107, 114, 128, 0.75) !important;
+}
+
+.light .text-text-muted\/40,
+:root.light .text-text-muted\/40 {
+    color: rgba(107, 114, 128, 0.65) !important;
+}
+
+/* --- Accent primary opacity backgrounds — keep tint visible --- */
+.light .bg-accent-primary\/5,
+:root.light .bg-accent-primary\/5 {
+    background: rgba(219, 0, 112, 0.04) !important;
+}
+
+/* --- User message bubble — always white text on gradient --- */
+.light .message-bubble-user,
+.light .message-bubble-user *,
+:root.light .message-bubble-user,
+:root.light .message-bubble-user * {
+    color: #ffffff !important;
+}
+
+/* --- User avatar circle — keep white text on gradient bg --- */
+.light .bg-gradient-to-br.from-accent-primary.to-accent-secondary,
+:root.light .bg-gradient-to-br.from-accent-primary.to-accent-secondary {
+    color: #ffffff !important;
+}
+
+/* --- Stat card text in light mode --- */
+.light .text-pink-500,
+:root.light .text-pink-500 {
+    color: #db2777 !important;
+}
+
+.light .text-violet-500,
+:root.light .text-violet-500 {
+    color: #7c3aed !important;
+}
+
+.light .text-amber-500,
+:root.light .text-amber-500 {
+    color: #d97706 !important;
+}
+
+.light .text-blue-500,
+:root.light .text-blue-500 {
+    color: #2563eb !important;
+}
+
+.light .text-emerald-500,
+:root.light .text-emerald-500 {
+    color: #059669 !important;
+}
+
+.light .text-indigo-500,
+:root.light .text-indigo-500 {
+    color: #4f46e5 !important;
+}
+
+/* --- Fix bg-bg-secondary in light mode for cards --- */
+.light .bg-bg-secondary,
+:root.light .bg-bg-secondary {
+    background-color: #fafafa !important;
+}
+
+/* --- Fix hover states --- */
+.light .hover\:bg-bg-tertiary:hover,
+:root.light .hover\:bg-bg-tertiary:hover {
+    background-color: #f0f0f0 !important;
+}
+
+.light .hover\:border-border-light:hover,
+:root.light .hover\:border-border-light:hover {
+    border-color: rgba(0, 0, 0, 0.12) !important;
+}
+
+/* --- Suggested prompt chips in light mode --- */
+.light .hover\:border-accent-primary\/30:hover,
+:root.light .hover\:border-accent-primary\/30:hover {
+    border-color: rgba(219, 0, 112, 0.25) !important;
+}
+
+.light .hover\:bg-accent-primary\/5:hover,
+:root.light .hover\:bg-accent-primary\/5:hover {
+    background: rgba(219, 0, 112, 0.04) !important;
+}
+
+/* --- Fix text-accent-primary in light mode (already handled but ensure) --- */
+.light .text-accent-primary,
+:root.light .text-accent-primary {
+    color: #db0070 !important;
+}
+
+/* --- Fix the AI avatar "E" letter on light backgrounds --- */
+.light .bg-gradient-to-br.from-accent-primary\/20 .text-accent-primary,
+:root.light .bg-gradient-to-br.from-accent-primary\/20 .text-accent-primary {
+    color: #db0070 !important;
+}
+
+/* --- Conversation sidebar text in light mode --- */
+.light .hover\:text-accent-primary:hover,
+:root.light .hover\:text-accent-primary:hover {
+    color: #db0070 !important;
+}
+
+/* --- Fix red hover for clear/logout buttons --- */
+.light .hover\:text-red-400:hover,
+:root.light .hover\:text-red-400:hover {
+    color: #dc2626 !important;
+}
+
+/* --- New Chat button text should stay white on accent bg --- */
+.light button.bg-accent-primary,
+:root.light button.bg-accent-primary {
+    color: #ffffff !important;
+}
+
+/* --- Sidebar nav active item --- */
+.light .bg-accent-primary\/10.text-accent-primary,
+:root.light .bg-accent-primary\/10.text-accent-primary {
+    color: #db0070 !important;
+    background: rgba(219, 0, 112, 0.06) !important;
+}
+
+/* --- Version badge / operational text in header --- */
+.light .text-emerald-400\/80,
+:root.light .text-emerald-400\/80 {
+    color: rgba(5, 150, 105, 0.9) !important;
+}
+
+/* --- Fix pulse dot in light mode --- */
+.light .bg-accent-primary.animate-pulse,
+:root.light .bg-accent-primary.animate-pulse {
+    background-color: #db0070 !important;
+}
+
+/* --- Placeholder text in inputs --- */
+.light .placeholder-text-muted::placeholder,
+:root.light .placeholder-text-muted::placeholder {
+    color: #9ca3af !important;
+}
+
+/* --- AI thinking gradient bars --- */
+.light .bg-gradient-to-t.from-accent-primary,
+:root.light .bg-gradient-to-t.from-accent-primary {
+    color: inherit;
+}
+
+/* --- Fix icon in accent backgrounds (small colored squares) --- */
+.light .bg-pink-500\/10,
+:root.light .bg-pink-500\/10 {
+    background: rgba(219, 39, 119, 0.08) !important;
+}
+
+.light .bg-violet-500\/10,
+:root.light .bg-violet-500\/10 {
+    background: rgba(124, 58, 237, 0.08) !important;
+}
+
+.light .bg-amber-500\/10,
+:root.light .bg-amber-500\/10 {
+    background: rgba(217, 119, 6, 0.08) !important;
+}
+
+.light .bg-blue-500\/10,
+:root.light .bg-blue-500\/10 {
+    background: rgba(37, 99, 235, 0.08) !important;
+}
+
+.light .bg-emerald-500\/10,
+:root.light .bg-emerald-500\/10 {
+    background: rgba(5, 150, 105, 0.08) !important;
+}
+
+.light .bg-indigo-500\/10,
+:root.light .bg-indigo-500\/10 {
+    background: rgba(79, 70, 229, 0.08) !important;
 }
