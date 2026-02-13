@@ -9,8 +9,6 @@ import { KeyboardShortcuts } from '@/components/KeyboardShortcuts';
 import { AIAssistant } from '@/components/AIAssistant';
 import { CommandPalette } from '@/components/CommandPalette';
 import { Login } from '@/components/pages/Login';
-import { RoleSelect } from '@/components/pages/RoleSelect';
-import { Onboarding } from '@/components/pages/Onboarding';
 import { Dashboard } from '@/components/pages/Dashboard';
 import { Products } from '@/components/pages/Products';
 import { CreatorMatches } from '@/components/pages/CreatorMatches';
@@ -20,11 +18,14 @@ import { Analytics } from '@/components/pages/Analytics';
 import { Settings } from '@/components/pages/Settings';
 import { CreatorDashboard } from '@/components/pages/CreatorDashboard';
 import { CreatorBriefs } from '@/components/pages/CreatorBriefs';
+import { AIChat } from '@/components/ai-interface/AIChat';
+import { SimpleLayout } from '@/components/mode-switcher/SimpleLayout';
+import { ModeToggle } from '@/components/mode-switcher/ModeToggle';
 
 export function AppShell() {
-  const { currentPage, isAuthenticated } = useApp();
+  const { currentPage, mode } = useApp();
 
-  // Auth pages (no sidebar)
+  // Auth pages (no sidebar, no mode switching)
   if (currentPage === 'login') {
     return (
       <>
@@ -34,25 +35,21 @@ export function AppShell() {
     );
   }
 
-  if (currentPage === 'role-select') {
+
+  // Simple Mode - AI-first full-screen chat
+  if (mode === 'simple') {
     return (
       <>
-        <RoleSelect />
+        <SimpleLayout>
+          <AIChat />
+        </SimpleLayout>
         <ToastContainer />
+        <KeyboardShortcuts />
       </>
     );
   }
 
-  if (currentPage === 'onboarding') {
-    return (
-      <>
-        <Onboarding />
-        <ToastContainer />
-      </>
-    );
-  }
-
-  // Main app layout with sidebar
+  // Advanced Mode - Traditional dashboard
   const renderPage = () => {
     switch (currentPage) {
       case 'dashboard':
@@ -101,6 +98,10 @@ export function AppShell() {
         <div className="flex-1 flex flex-col overflow-hidden">
           <DemoModeBanner />
           <TopBar />
+          {/* Mode Toggle Bar */}
+          <div className="flex items-center justify-end px-6 py-2 border-b border-border bg-bg-primary">
+            <ModeToggle compact />
+          </div>
           <main
             id="main-content"
             className="flex-1 overflow-y-auto bg-bg-primary"

@@ -90,7 +90,7 @@ export async function processRefund(params: {
     return {
       success: true,
       refundId: refund.id,
-      amount: refund.amount / 100,
+      amount: (refund.amount ?? 0) / 100,
       status: refund.status,
     };
   } catch (error) {

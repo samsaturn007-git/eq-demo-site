@@ -4,10 +4,10 @@ import React, { createContext, useContext, useState, useCallback, useEffect, Rea
 
 export type UserRole = 'business' | 'creator' | null;
 export type Theme = 'dark' | 'light';
+export type AppMode = 'simple' | 'advanced';
+export type Language = 'en' | 'hi' | 'hinglish';
 export type Page =
   | 'login'
-  | 'role-select'
-  | 'onboarding'
   | 'dashboard'
   | 'products'
   | 'creators'
@@ -37,6 +37,16 @@ export interface Toast {
   type: 'success' | 'info' | 'warning' | 'error';
 }
 
+export interface AIMessage {
+  id: string;
+  role: 'user' | 'assistant';
+  content: string;
+  timestamp: Date;
+  confidence?: number;
+  inlineUI?: 'campaign-preview' | 'creator-match' | 'message-draft' | 'budget-slider' | null;
+  inlineData?: Record<string, unknown>;
+}
+
 interface User {
   name: string;
   email: string;
@@ -58,6 +68,23 @@ interface AppContextType {
   isLoading: boolean;
   theme: Theme;
 
+  // New: Mode system
+  mode: AppMode;
+  setMode: (mode: AppMode) => void;
+
+  // New: AI conversation
+  aiConversation: AIMessage[];
+  addAIMessage: (message: AIMessage) => void;
+  clearAIConversation: () => void;
+  isAITyping: boolean;
+  setIsAITyping: (typing: boolean) => void;
+
+  // New: Voice & Language
+  isVoiceEnabled: boolean;
+  setIsVoiceEnabled: (enabled: boolean) => void;
+  language: Language;
+  setLanguage: (lang: Language) => void;
+
   login: (email: string, password: string) => Promise<void>;
   logout: () => void;
   setRole: (role: UserRole) => void;
@@ -68,7 +95,6 @@ interface AppContextType {
   removeToast: (id: number) => void;
   toggleSidebar: () => void;
   setIsLoading: (loading: boolean) => void;
-  completeOnboarding: (data: Partial<User>) => void;
   toggleTheme: () => void;
 }
 
@@ -136,7 +162,7 @@ const getStoredSession = () => {
   }
 };
 
-const saveSession = (data: { user: User | null; role: UserRole; currentPage: Page; theme: Theme }) => {
+const saveSession = (data: { user: User | null; role: UserRole; currentPage: Page; theme: Theme; mode: AppMode; language: Language }) => {
   if (typeof window === 'undefined') return;
   try {
     localStorage.setItem('eq-session', JSON.stringify(data));
@@ -158,12 +184,17 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [user, setUser] = useState<User | null>(null);
   const [role, setRoleState] = useState<UserRole>(null);
-  const [currentPage, setCurrentPageState] = useState<Page>('role-select');
+  const [currentPage, setCurrentPageState] = useState<Page>('dashboard');
   const [notifications, setNotifications] = useState<Notification[]>(defaultNotifications);
   const [toasts, setToasts] = useState<Toast[]>([]);
   const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [theme, setTheme] = useState<Theme>('dark');
+  const [mode, setModeState] = useState<AppMode>('simple');
+  const [aiConversation, setAIConversation] = useState<AIMessage[]>([]);
+  const [isAITyping, setIsAITyping] = useState(false);
+  const [isVoiceEnabled, setIsVoiceEnabled] = useState(true);
+  const [language, setLanguageState] = useState<Language>('en');
   const [isHydrated, setIsHydrated] = useState(false);
 
   // Restore session from localStorage on mount
@@ -174,12 +205,12 @@ export function AppProvider({ children }: { children: ReactNode }) {
       setRoleState(session.role);
       setCurrentPageState(session.currentPage);
       setTheme(session.theme || 'dark');
+      setModeState(session.mode || 'simple');
+      setLanguageState(session.language || 'en');
       setIsAuthenticated(true);
     } else {
-      // Default: start at role-select with demo user
-      setUser({ name: 'Demo User', email: 'demo@equator.ai' });
-      setIsAuthenticated(true);
-      setCurrentPageState('role-select');
+      // Default: start at login
+      setCurrentPageState('login');
     }
     setIsHydrated(true);
   }, []);
@@ -188,9 +219,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     if (!isHydrated) return;
     if (isAuthenticated && user) {
-      saveSession({ user, role, currentPage, theme });
+      saveSession({ user, role, currentPage, theme, mode, language });
     }
-  }, [isHydrated, isAuthenticated, user, role, currentPage, theme]);
+  }, [isHydrated, isAuthenticated, user, role, currentPage, theme, mode, language]);
 
   // Apply theme class to document
   useEffect(() => {
@@ -217,7 +248,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
     });
     setIsAuthenticated(true);
     setIsLoading(false);
-    setCurrentPageState('role-select');
+    setRoleState('business');
+    setCurrentPageState('dashboard');
   }, []);
 
   const logout = useCallback(() => {
@@ -231,9 +263,9 @@ export function AppProvider({ children }: { children: ReactNode }) {
   const setRole = useCallback((newRole: UserRole) => {
     setRoleState(newRole);
     if (newRole === 'business') {
-      setCurrentPageState('onboarding');
+      setCurrentPageState('dashboard');
     } else if (newRole === 'creator') {
-      setCurrentPageState('onboarding');
+      setCurrentPageState('creator-dashboard');
     }
   }, []);
 
@@ -267,14 +299,21 @@ export function AppProvider({ children }: { children: ReactNode }) {
     setSidebarCollapsed(prev => !prev);
   }, []);
 
-  const completeOnboarding = useCallback((data: Partial<User>) => {
-    setUser(prev => prev ? { ...prev, ...data } : null);
-    if (role === 'business') {
-      setCurrentPageState('dashboard');
-    } else {
-      setCurrentPageState('creator-dashboard');
-    }
-  }, [role]);
+  const setMode = useCallback((newMode: AppMode) => {
+    setModeState(newMode);
+  }, []);
+
+  const addAIMessage = useCallback((message: AIMessage) => {
+    setAIConversation(prev => [...prev, message]);
+  }, []);
+
+  const clearAIConversation = useCallback(() => {
+    setAIConversation([]);
+  }, []);
+
+  const setLanguage = useCallback((lang: Language) => {
+    setLanguageState(lang);
+  }, []);
 
   return (
     <AppContext.Provider
@@ -288,6 +327,17 @@ export function AppProvider({ children }: { children: ReactNode }) {
         sidebarCollapsed,
         isLoading,
         theme,
+        mode,
+        setMode,
+        aiConversation,
+        addAIMessage,
+        clearAIConversation,
+        isAITyping,
+        setIsAITyping,
+        isVoiceEnabled,
+        setIsVoiceEnabled,
+        language,
+        setLanguage,
         login,
         logout,
         setRole,
@@ -298,7 +348,6 @@ export function AppProvider({ children }: { children: ReactNode }) {
         removeToast,
         toggleSidebar,
         setIsLoading,
-        completeOnboarding,
         toggleTheme,
       }}
     >

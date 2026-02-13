@@ -1,5 +1,6 @@
 'use client';
 
+import { type ReactNode } from 'react';
 import { Brain, Sparkles, Zap } from 'lucide-react';
 
 interface AIStatusIndicatorProps {

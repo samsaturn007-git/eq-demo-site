@@ -5,10 +5,10 @@ import { generateConversationResponse } from '@/lib/ai';
 // GET messages for a conversation
 export async function GET(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
-    const conversationId = params.id;
+    const { id: conversationId } = await params;
 
     const messages = await prisma.message.findMany({
       where: { conversationId },
@@ -28,10 +28,10 @@ export async function GET(
 // POST send message (with AI auto-response)
 export async function POST(
   request: NextRequest,
-  { params }: { params: { id: string } }
+  { params }: { params: Promise<{ id: string }> }
 ) {
   try {
-    const conversationId = params.id;
+    const { id: conversationId } = await params;
     const body = await request.json();
     const { content, sender, useAI = true } = body;
 
@@ -82,7 +82,7 @@ export async function POST(
       });
 
       // Format for AI
-      const aiMessages = messages.map((msg) => ({
+      const aiMessages = messages.map((msg: { sender: string; content: string }) => ({
         role: msg.sender === 'CUSTOMER' ? 'user' as const : 'assistant' as const,
         content: msg.content,
       }));

@@ -51,9 +51,9 @@ export async function GET(request: NextRequest) {
     // Generate AI-powered matches
     const aiMatches = await generateCreatorMatches({
       productCategory: user.category || '',
-      businessDescription: user.businessName,
-      targetAudience: user.targetAudience,
-      creators: creators.map((c) => ({
+      businessDescription: user.businessName ?? undefined,
+      targetAudience: user.targetAudience ?? undefined,
+      creators: creators.map((c: { id: string; user: { name: string }; followers: number; engagementRate: number; categories: string[] }) => ({
         id: c.id,
         name: c.user.name,
         followers: c.followers,
@@ -64,8 +64,8 @@ export async function GET(request: NextRequest) {
 
     // Create or update matches in database
     const matches = await Promise.all(
-      aiMatches.map(async (match) => {
-        const creator = creators.find((c) => c.id === match.creatorId);
+      aiMatches.map(async (match: { creatorId: string; matchScore: number; reasons: string[] }) => {
+        const creator = creators.find((c: { id: string }) => c.id === match.creatorId);
         if (!creator) return null;
 
         // Check if match already exists
@@ -107,6 +107,7 @@ export async function GET(request: NextRequest) {
               matchReasons: match.reasons,
               estimatedEarnings: creator.monthlyEarnings * 0.3, // 30% of their average
               estimatedReach: creator.followers * (creator.engagementRate / 100),
+              audienceOverlap: 0,
               status: 'PENDING',
             },
             include: {

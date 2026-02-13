@@ -91,9 +91,6 @@ export function Login() {
                   className="object-contain"
                   priority
                 />
-                <p className="text-sm text-text-tertiary mt-1">
-                  Creator Marketplace
-                </p>
               </div>
             </div>
           </div>
@@ -129,23 +126,6 @@ export function Login() {
             ))}
           </div>
 
-          {/* Stats */}
-          <div
-            className={`mt-16 grid grid-cols-3 gap-8 transition-all duration-700 delay-500 ${mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}
-          >
-            {[
-              { value: "10K+", label: "Creators" },
-              { value: "500+", label: "Brands" },
-              { value: "$2M+", label: "Payouts" },
-            ].map((stat, idx) => (
-              <div key={idx} className="text-center">
-                <div className="text-2xl font-bold text-white font-display">
-                  {stat.value}
-                </div>
-                <div className="text-sm text-text-muted mt-1">{stat.label}</div>
-              </div>
-            ))}
-          </div>
         </div>
       </div>
 
@@ -324,17 +304,6 @@ export function Login() {
 
           {/* Footer */}
           <div className="flex items-center justify-center gap-6 mt-8 text-sm text-text-muted">
-            <span className="flex items-center gap-2">
-              2025
-              <Image
-                src="/images/eq_long_logo.jpeg"
-                alt="Equator"
-                width={70}
-                height={20}
-                className="object-contain"
-              />
-            </span>
-            <span className="w-1 h-1 rounded-full bg-text-muted" />
             <button className="hover:text-text-secondary transition-colors">
               Privacy
             </button>

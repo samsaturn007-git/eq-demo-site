@@ -45,6 +45,23 @@
     --color-warning: #eab308;
     --color-error: #ef4444;
     --color-info: #3b82f6;
+
+    /* AI & Voice UI Colors */
+    --color-ai-active: #6366f1;
+    --color-voice-recording: #ef4444;
+    --color-confidence-high: #22c55e;
+    --color-confidence-medium: #eab308;
+    --color-confidence-low: #ef4444;
+
+    /* Mobile-specific spacing */
+    --spacing-mobile-safe: 1rem;
+    --spacing-touch-target: 3rem;
+    --spacing-mobile-nav: 4rem;
+
+    /* AI interface tokens */
+    --message-bubble-radius: 1.5rem;
+    --chat-max-width: 48rem;
+    --ai-thinking-dot-size: 0.5rem;
 }
 
 /* ==========================================
@@ -2329,4 +2346,77 @@
 :root.light [class*="bg-pink-"] .text-text-primary,
 :root.light [class*="bg-indigo-"] .text-text-primary {
     color: #ffffff !important;
+}
+
+/* ==========================================
+   AI CHAT & MODE SYSTEM STYLES
+   ========================================== */
+
+/* Message Bubbles */
+.message-bubble-user {
+    background: linear-gradient(135deg, var(--color-accent-primary), var(--color-accent-secondary));
+    color: white;
+    border-radius: var(--message-bubble-radius);
+    border-bottom-right-radius: 0.25rem;
+}
+
+.message-bubble-ai {
+    background: var(--color-bg-secondary);
+    border: 1px solid var(--color-border);
+    color: var(--color-text-primary);
+    border-radius: var(--message-bubble-radius);
+    border-bottom-left-radius: 0.25rem;
+}
+
+/* Touch targets */
+.touch-target {
+    min-width: 48px;
+    min-height: 48px;
+}
+
+/* Voice recording indicator */
+.voice-recording {
+    background: var(--color-voice-recording);
+    animation: pulse-recording 1.5s ease-in-out infinite;
+}
+
+@keyframes pulse-recording {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.7; transform: scale(1.1); }
+}
+
+/* Mobile-first responsive */
+@media (max-width: 640px) {
+    html {
+        font-size: 16px; /* Prevent iOS zoom */
+    }
+}
+
+/* High contrast mode */
+@media (prefers-contrast: high) {
+    :root {
+        --color-bg-primary: #000000;
+        --color-text-primary: #ffffff;
+        --color-border: #ffffff;
+    }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+    .voice-recording {
+        animation: none;
+    }
+}
+
+/* Light mode overrides for AI chat */
+.light .message-bubble-ai,
+:root.light .message-bubble-ai {
+    background: #f5f5f5;
+    border-color: rgba(0, 0, 0, 0.1);
+    color: #0f0f0f;
+}
+
+.light .message-bubble-user,
+:root.light .message-bubble-user {
+    color: #ffffff;
 }
