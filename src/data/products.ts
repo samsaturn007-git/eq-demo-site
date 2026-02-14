@@ -1,3 +1,5 @@
+import type { ProductIconKey } from "@/lib/domain-icons";
+
 export type Category =
   | 'Fashion'
   | 'Food & Bev'
@@ -13,7 +15,7 @@ export interface Product {
   name: string;
   price: number;
   category: Category;
-  icon: string;
+  icon: ProductIconKey;
   salesMonth: number;
   creators: number;
   performance: 'High' | 'Mid' | 'Low';
@@ -33,15 +35,15 @@ export const categoryColors: Record<Category, string> = {
   'Crafts': '#a855f7',
 };
 
-export const categoryIcons: Record<Category, string> = {
-  'Fashion': '👗',
-  'Food & Bev': '☕',
-  'Beauty': '✨',
-  'Home & Living': '🏠',
-  'Wellness': '🧘',
-  'Accessories': '👜',
-  'Street Food': '🌮',
-  'Crafts': '🎨',
+export const categoryIcons: Record<Category, ProductIconKey> = {
+  'Fashion': 'fashion',
+  'Food & Bev': 'food_bev',
+  'Beauty': 'beauty',
+  'Home & Living': 'home_living',
+  'Wellness': 'wellness',
+  'Accessories': 'accessories',
+  'Street Food': 'street_food',
+  'Crafts': 'crafts',
 };
 
 export const products: Product[] = [
@@ -50,7 +52,7 @@ export const products: Product[] = [
     name: 'Printed Cotton Kurti',
     price: 899,
     category: 'Fashion',
-    icon: '👗',
+    icon: 'fashion',
     salesMonth: 4200,
     creators: 3,
     performance: 'High',
@@ -63,7 +65,7 @@ export const products: Product[] = [
     name: 'Artisan Coffee Blend',
     price: 450,
     category: 'Food & Bev',
-    icon: '☕',
+    icon: 'food_bev',
     salesMonth: 3100,
     creators: 2,
     performance: 'High',
@@ -76,7 +78,7 @@ export const products: Product[] = [
     name: 'Natural Lip Butter',
     price: 349,
     category: 'Beauty',
-    icon: '✨',
+    icon: 'beauty',
     salesMonth: 2800,
     creators: 2,
     performance: 'Mid',
@@ -89,7 +91,7 @@ export const products: Product[] = [
     name: 'Handwoven Table Runner',
     price: 1200,
     category: 'Home & Living',
-    icon: '🏠',
+    icon: 'home_living',
     salesMonth: 1900,
     creators: 1,
     performance: 'Mid',
@@ -102,7 +104,7 @@ export const products: Product[] = [
     name: 'Ayurvedic Face Oil',
     price: 599,
     category: 'Wellness',
-    icon: '🧘',
+    icon: 'wellness',
     salesMonth: 3600,
     creators: 2,
     performance: 'High',
@@ -115,7 +117,7 @@ export const products: Product[] = [
     name: 'Ethnic Fusion Dress',
     price: 1499,
     category: 'Fashion',
-    icon: '👗',
+    icon: 'fashion',
     salesMonth: 5400,
     creators: 3,
     performance: 'High',
@@ -128,7 +130,7 @@ export const products: Product[] = [
     name: 'Ceramic Mug Set',
     price: 680,
     category: 'Home & Living',
-    icon: '🏠',
+    icon: 'home_living',
     salesMonth: 1400,
     creators: 1,
     performance: 'Low',
@@ -141,7 +143,7 @@ export const products: Product[] = [
     name: 'Silk Hair Scrunchie',
     price: 249,
     category: 'Accessories',
-    icon: '👜',
+    icon: 'accessories',
     salesMonth: 2100,
     creators: 2,
     performance: 'Mid',
@@ -154,7 +156,7 @@ export const products: Product[] = [
     name: 'Organic Spice Kit',
     price: 320,
     category: 'Food & Bev',
-    icon: '☕',
+    icon: 'food_bev',
     salesMonth: 1800,
     creators: 1,
     performance: 'Mid',
@@ -167,7 +169,7 @@ export const products: Product[] = [
     name: 'Handmade Soy Candle',
     price: 420,
     category: 'Home & Living',
-    icon: '🏠',
+    icon: 'home_living',
     salesMonth: 2200,
     creators: 2,
     performance: 'High',
@@ -180,7 +182,7 @@ export const products: Product[] = [
     name: 'Block Print Journal',
     price: 380,
     category: 'Crafts',
-    icon: '🎨',
+    icon: 'crafts',
     salesMonth: 1600,
     creators: 1,
     performance: 'Mid',
@@ -193,7 +195,7 @@ export const products: Product[] = [
     name: 'Masala Trail Mix',
     price: 280,
     category: 'Street Food',
-    icon: '🌮',
+    icon: 'street_food',
     salesMonth: 2400,
     creators: 2,
     performance: 'High',

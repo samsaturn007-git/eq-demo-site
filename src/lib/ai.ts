@@ -24,11 +24,11 @@ Guidelines:
 - Keep responses concise (1-2 sentences)
 - Answer questions about: product availability, pricing, delivery, product features
 - If you don't know something, offer to connect them with the business owner
-- Use natural language (emojis are okay but don't overdo it)
+- Use natural language without emojis
 - Always try to move the conversation toward a sale
 
 Examples:
-- "Haan, yeh product available hai! Price is ₹499. Chahiye toh main order place kar doon? 😊"
+- "Haan, yeh product available hai! Price is ₹499. Chahiye toh main order place kar doon?"
 - "Delivery Mumbai mein 2-3 days lagta hai. COD bhi available hai!"`;
 
     const response = await anthropic.messages.create({
@@ -51,7 +51,7 @@ Examples:
   } catch (error) {
     console.error('AI conversation error:', error);
     return {
-      response: 'Main abhi available nahi hoon. Owner se connect kar dunga aapko! 😊',
+      response: 'Main abhi available nahi hoon. Owner se connect kar dunga aapko.',
       confidence: 0,
     };
   }

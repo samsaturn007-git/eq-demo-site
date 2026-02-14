@@ -1,6 +1,6 @@
 'use client';
 
-import { Bot, LayoutDashboard } from 'lucide-react';
+import { Bot, LayoutDashboard } from "@/lib/icons";
 import { useApp } from '@/context/AppContext';
 
 interface ModeToggleProps {

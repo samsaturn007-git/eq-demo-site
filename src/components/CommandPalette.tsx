@@ -21,7 +21,7 @@ import {
   Command,
   User,
   LogOut,
-} from "lucide-react";
+} from "@/lib/icons";
 
 interface CommandItem {
   id: string;

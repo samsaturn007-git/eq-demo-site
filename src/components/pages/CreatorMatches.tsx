@@ -24,7 +24,7 @@ import {
   Play,
   Zap,
   Target,
-} from "lucide-react";
+} from "@/lib/icons";
 import {
   PieChart,
   Pie,

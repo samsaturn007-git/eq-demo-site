@@ -1,7 +1,7 @@
 'use client';
 
 import { type ReactNode } from 'react';
-import { Brain, Sparkles, Zap } from 'lucide-react';
+import { Brain, Sparkles, Zap } from "@/lib/icons";
 
 interface AIStatusIndicatorProps {
   status: 'thinking' | 'active' | 'idle';

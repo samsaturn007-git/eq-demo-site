@@ -14,7 +14,7 @@ import {
   Package,
   ChevronRight,
   Loader2
-} from "lucide-react";
+} from "@/lib/icons";
 
 interface Message {
   id: number;
@@ -40,7 +40,7 @@ const aiResponses: Record<string, string> = {
   "What products are trending right now?": "Based on our AI analysis, your **Artisan Coffee Blend** is seeing a 34% increase in engagement this week! The organic skincare line is also gaining traction among lifestyle creators. I recommend creating a campaign featuring morning routines with these products.",
   "Help me find creators that match my brand": "I've identified **3 high-potential creators** for your brand:\n\n• **Ananya Shah** - 45K followers, 8.2% engagement, lifestyle niche\n• **Priya Kapoor** - 32K followers, 12% engagement, food & wellness\n• **Raj Mehta** - 28K followers, 9.5% engagement, sustainable living\n\nWould you like me to start outreach?",
   "Give me campaign ideas for my products": "Here are AI-generated campaign concepts:\n\n1. **\"Morning Rituals\"** - Partner with wellness creators to showcase your coffee in morning routines\n2. **\"Sustainable Sips\"** - Highlight eco-friendly packaging with sustainability influencers\n3. **\"Taste Test Challenge\"** - Blind taste test videos comparing artisan vs commercial coffee\n\nShall I create a brief for any of these?",
-  "How can I optimize my product listings?": "Based on performance data, I suggest:\n\n✅ Add 3-4 lifestyle images showing products in use\n✅ Update descriptions with trending keywords: 'artisan', 'small-batch', 'sustainable'\n✅ Include creator testimonials in product pages\n✅ Enable the 'Creator Partnership' badge\n\nThese optimizations could increase conversion by **~25%**.",
+  "How can I optimize my product listings?": "Based on performance data, I suggest:\n\n- Add 3-4 lifestyle images showing products in use\n- Update descriptions with trending keywords: 'artisan', 'small-batch', 'sustainable'\n- Include creator testimonials in product pages\n- Enable the 'Creator Partnership' badge\n\nThese optimizations could increase conversion by **~25%**.",
 };
 
 export function AIAssistant() {
@@ -133,26 +133,15 @@ export function AIAssistant() {
         {/* Header */}
         <div className="flex items-center justify-between px-5 py-4 border-b border-border">
           <div className="flex items-center gap-3">
-            <Image
-              src="/images/eq_image.jpeg"
-              alt="Equator"
-              width={40}
-              height={40}
-              className="rounded-xl object-cover"
-              priority
-            />
             <div>
-              <div className="flex items-center gap-1.5">
-                <Image
-                  src="/images/eq_long_logo.jpeg"
-                  alt="Equator"
-                  width={70}
-                  height={20}
-                  className="object-contain"
-                  priority
-                />
-                <span className="font-semibold text-text-primary text-sm">AI</span>
-              </div>
+              <Image
+                src="/images/eq_long_logo.jpeg"
+                alt="Equator"
+                width={96}
+                height={28}
+                className="object-contain"
+                priority
+              />
               <div className="flex items-center gap-1.5">
                 <span className="w-2 h-2 bg-emerald-500 rounded-full animate-pulse" />
                 <span className="text-xs text-text-muted">Online • Ready to help</span>

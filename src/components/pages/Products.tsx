@@ -11,6 +11,7 @@ import {
 import { ProductCardSkeleton } from "@/components/Skeleton";
 import { Modal } from "@/components/Modal";
 import { useApp } from "@/context/AppContext";
+import { renderProductIcon } from "@/lib/domain-icons";
 import {
   Plus,
   Search,
@@ -28,7 +29,7 @@ import {
   MoreHorizontal,
   X,
   SlidersHorizontal,
-} from "lucide-react";
+} from "@/lib/icons";
 import {
   LineChart,
   Line,
@@ -168,7 +169,8 @@ export function Products() {
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-sm font-medium text-white"
                 style={{ backgroundColor: categoryColors[selectedCategory as Category] }}
               >
-                {categoryIcons[selectedCategory as Category]} {selectedCategory}
+                {renderProductIcon(categoryIcons[selectedCategory as Category], "w-4 h-4")}
+                {selectedCategory}
                 <button
                   onClick={() => setSelectedCategory("All")}
                   className="ml-1 p-0.5 rounded hover:bg-white/20 transition-colors"
@@ -234,7 +236,9 @@ export function Products() {
               >
                 <span className="flex items-center gap-2">
                   {cat !== "All" && (
-                    <span aria-hidden="true">{categoryIcons[cat as Category]}</span>
+                    <span aria-hidden="true">
+                      {renderProductIcon(categoryIcons[cat as Category], "w-4 h-4")}
+                    </span>
                   )}
                   {cat}
                 </span>
@@ -374,12 +378,12 @@ export function Products() {
                   {/* Icon */}
                   <div className="relative flex justify-center mb-5">
                     <div
-                      className="relative w-20 h-20 rounded-2xl flex items-center justify-center text-4xl transition-all duration-500 group-hover:scale-110 group-hover:rotate-3"
+                      className="relative w-20 h-20 rounded-2xl flex items-center justify-center transition-all duration-500 group-hover:scale-110 group-hover:rotate-3"
                       style={{
                         backgroundColor: `${categoryColors[product.category]}20`,
                       }}
                     >
-                      {product.icon}
+                      {renderProductIcon(product.icon, "w-10 h-10 text-text-primary")}
                       <div
                         className="absolute inset-0 rounded-2xl opacity-0 group-hover:opacity-100 transition-opacity duration-300 blur-xl"
                         style={{
@@ -460,12 +464,12 @@ export function Products() {
                 >
                   {/* Icon */}
                   <div
-                    className="w-16 h-16 rounded-xl flex items-center justify-center text-3xl flex-shrink-0 transition-transform duration-300 group-hover:scale-110"
+                    className="w-16 h-16 rounded-xl flex items-center justify-center flex-shrink-0 transition-transform duration-300 group-hover:scale-110"
                     style={{
                       backgroundColor: `${categoryColors[product.category]}20`,
                     }}
                   >
-                    {product.icon}
+                    {renderProductIcon(product.icon, "w-8 h-8 text-text-primary")}
                   </div>
 
                   {/* Info */}
@@ -562,12 +566,12 @@ export function Products() {
             {/* Header */}
             <div className="flex items-start gap-6 mb-8">
               <div
-                className="w-24 h-24 rounded-2xl flex items-center justify-center text-5xl flex-shrink-0 shadow-lg"
+                className="w-24 h-24 rounded-2xl flex items-center justify-center flex-shrink-0 shadow-lg"
                 style={{
                   backgroundColor: `${categoryColors[selectedProduct.category]}20`,
                 }}
               >
-                {selectedProduct.icon}
+                {renderProductIcon(selectedProduct.icon, "w-12 h-12 text-text-primary")}
               </div>
               <div className="flex-1">
                 <div className="flex items-center gap-3 mb-3">

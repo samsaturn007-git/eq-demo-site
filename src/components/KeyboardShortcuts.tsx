@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { X, Command, Search, Bell, Sun, Moon, Home, Package, Users, BarChart3, MessageSquare, Settings } from "lucide-react";
+import { X, Command, Search, Bell, Sun, Moon, Home, Package, Users, BarChart3, MessageSquare, Settings } from "@/lib/icons";
 import { useApp } from "@/context/AppContext";
 
 interface ShortcutGroup {

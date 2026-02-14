@@ -1,6 +1,7 @@
 'use client';
 
 import React, { createContext, useContext, useState, useCallback, useEffect, ReactNode } from 'react';
+import type { NotificationIconKey } from '@/lib/domain-icons';
 
 export type UserRole = 'business' | 'creator' | null;
 export type Theme = 'dark' | 'light';
@@ -24,7 +25,7 @@ export type Page =
 
 export interface Notification {
   id: number;
-  icon: string;
+  icon: NotificationIconKey;
   message: string;
   timestamp: string;
   read: boolean;
@@ -101,7 +102,7 @@ interface AppContextType {
 const defaultNotifications: Notification[] = [
   {
     id: 1,
-    icon: '🔔',
+    icon: 'alert',
     message: 'New creator match for Artisan Coffee Blend',
     timestamp: '5 min ago',
     read: false,
@@ -109,7 +110,7 @@ const defaultNotifications: Notification[] = [
   },
   {
     id: 2,
-    icon: '💰',
+    icon: 'revenue',
     message: 'Campaign #51 generated ₹2,100 in sales',
     timestamp: '1 hour ago',
     read: false,
@@ -117,7 +118,7 @@ const defaultNotifications: Notification[] = [
   },
   {
     id: 3,
-    icon: '📈',
+    icon: 'trend',
     message: 'AI detected trend: Soy candles trending in Mumbai',
     timestamp: '2 hours ago',
     read: false,
@@ -125,7 +126,7 @@ const defaultNotifications: Notification[] = [
   },
   {
     id: 4,
-    icon: '💸',
+    icon: 'payout',
     message: 'Payment of ₹4,200 processed to Ananya Shah',
     timestamp: '3 hours ago',
     read: true,
@@ -133,7 +134,7 @@ const defaultNotifications: Notification[] = [
   },
   {
     id: 5,
-    icon: '👥',
+    icon: 'collaboration',
     message: 'Kavita Sharma completed Campaign #48',
     timestamp: '5 hours ago',
     read: true,
@@ -141,7 +142,7 @@ const defaultNotifications: Notification[] = [
   },
   {
     id: 6,
-    icon: '⚡',
+    icon: 'automation',
     message: 'AI updated Brand Intelligence Profile based on new sales data',
     timestamp: '1 day ago',
     read: true,

@@ -9,7 +9,7 @@ import {
   ShoppingBag,
   Zap,
   Target,
-} from 'lucide-react';
+} from "@/lib/icons";
 import EnhancedStatCard, { StatCardGrid, MetricCard } from './EnhancedStatCard';
 import HolographicCard, { NeuralCard, GradientMeshCard } from './HolographicCard';
 import AIStatusIndicator, {
@@ -219,7 +219,7 @@ export default function DesignShowcase() {
                       <AIBadge>AI Response</AIBadge>
                     </div>
                     <p className="text-white/90 mb-3">
-                      Haan! Handwoven Silk Kurta available hai. Price is ₹2,499 and we have 25 pieces in stock. Chahiye? 😊
+                      Haan! Handwoven Silk Kurta available hai. Price is ₹2,499 and we have 25 pieces in stock. Chahiye? 
                     </p>
                     <AIConfidenceBar confidence={94} />
                   </div>

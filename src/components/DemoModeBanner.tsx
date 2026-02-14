@@ -2,7 +2,7 @@
 
 import { useState } from 'react';
 import Image from 'next/image';
-import { X, Sparkles } from 'lucide-react';
+import { X, Sparkles } from "@/lib/icons";
 
 export function DemoModeBanner() {
   const [dismissed, setDismissed] = useState(false);

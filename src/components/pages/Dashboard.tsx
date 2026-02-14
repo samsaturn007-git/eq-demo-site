@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import Image from "next/image";
+import { Logo } from "@/components/Logo";
 import { StatCard } from "@/components/StatCard";
 import { StatCardSkeleton } from "@/components/Skeleton";
 import { useApp } from "@/context/AppContext";
@@ -28,7 +28,7 @@ import {
   Check,
   Circle,
   X,
-} from "lucide-react";
+} from "@/lib/icons";
 
 interface ActivityItem {
   id: number;
@@ -478,32 +478,14 @@ export function Dashboard() {
             {/* Header */}
             <div className="flex items-center justify-between mb-6">
               <div className="flex items-center gap-3">
-                <div className="relative">
-                  <Image
-                    src="/images/eq_image.jpeg"
-                    alt="Equator"
-                    width={40}
-                    height={40}
-                    className="rounded-xl object-cover"
-                    priority
-                  />
-                  <div className="absolute -top-1 -right-1 w-3 h-3 rounded-full bg-emerald-400 border-2 border-bg-primary animate-pulse" />
-                </div>
                 <div>
                   <h2 className="text-lg font-semibold text-text-primary font-display">
                     AI Insights
                   </h2>
-                  <p className="text-xs text-text-muted flex items-center gap-1">
-                    Powered by
-                    <Image
-                      src="/images/eq_long_logo.jpeg"
-                      alt="Equator"
-                      width={55}
-                      height={16}
-                      className="object-contain"
-                      priority
-                    />
-                  </p>
+                  <div className="flex items-center gap-1.5 text-xs text-text-muted">
+                    <span>Powered by</span>
+                    <Logo variant="full" size="sm" className="h-4 w-auto object-contain" />
+                  </div>
                 </div>
               </div>
               <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/20">

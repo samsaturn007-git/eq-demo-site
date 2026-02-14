@@ -23,9 +23,9 @@ import {
   ChevronRight,
   Command,
   Search,
-} from "lucide-react";
+} from "@/lib/icons";
 import { useState, useEffect, useCallback } from "react";
-import Image from "next/image";
+import { Logo } from "@/components/Logo";
 
 interface NavItem {
   id: Page;
@@ -237,35 +237,27 @@ export function Sidebar() {
       {/* Logo */}
       <div className="p-5 border-b border-border">
         <div
-          className="flex items-center gap-3 cursor-pointer group"
+          className="flex items-center cursor-pointer group"
           onClick={() =>
             setCurrentPage(isCreatorView ? "creator-dashboard" : "dashboard")
           }
         >
-          <div className="relative">
-            <div className="absolute inset-0 rounded-xl bg-gradient-to-r from-accent-primary to-accent-secondary blur-md opacity-50 group-hover:opacity-75 transition-opacity" />
-            <Image
-              src="/images/eq_image.jpeg"
-              alt="Equator"
-              width={44}
-              height={44}
-              className="relative rounded-xl object-cover shadow-lg group-hover:scale-105 transition-transform duration-300"
-              priority
-            />
-          </div>
-          {!sidebarCollapsed && (
-            <div className="overflow-hidden">
-              <Image
-                src="/images/eq_long_logo.jpeg"
-                alt="Equator"
-                width={100}
-                height={28}
-                className="object-contain transition-transform duration-300 group-hover:translate-x-0.5"
-                priority
+          {sidebarCollapsed ? (
+            <div className="relative">
+              <div className="absolute inset-0 rounded-xl bg-gradient-to-r from-accent-primary to-accent-secondary blur-md opacity-50 group-hover:opacity-75 transition-opacity" />
+              <Logo
+                variant="compact"
+                size="lg"
+                className="relative rounded-xl object-cover shadow-lg group-hover:scale-105 transition-transform duration-300"
               />
-              <span className="text-[10px] text-text-muted uppercase tracking-wider block mt-0.5">
-                {isCreatorView ? "Creator Hub" : "Business Hub"}
-              </span>
+            </div>
+          ) : (
+            <div className="overflow-hidden">
+              <Logo
+                variant="full"
+                size="md"
+                className="h-8 w-auto object-contain transition-transform duration-300 group-hover:translate-x-0.5"
+              />
             </div>
           )}
         </div>

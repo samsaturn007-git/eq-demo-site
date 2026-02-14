@@ -1,6 +1,6 @@
 'use client';
 
-import { LucideIcon, TrendingUp, TrendingDown } from 'lucide-react';
+import { LucideIcon, TrendingUp, TrendingDown } from "@/lib/icons";
 import { ReactNode } from 'react';
 
 interface EnhancedStatCardProps {

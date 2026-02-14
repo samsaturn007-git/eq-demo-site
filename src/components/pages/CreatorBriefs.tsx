@@ -3,14 +3,15 @@
 import { useState, useEffect } from 'react';
 import { useApp } from '@/context/AppContext';
 import { Skeleton } from '@/components/Skeleton';
-import { Check, Clock, AlertCircle, FileText, Calendar, DollarSign } from 'lucide-react';
+import { renderProductIcon, type ProductIconKey } from '@/lib/domain-icons';
+import { Check, Clock, AlertCircle, FileText, Calendar, DollarSign } from "@/lib/icons";
 
 interface Brief {
   id: number;
   campaignId: number;
   businessName: string;
   product: string;
-  productIcon: string;
+  productIcon: ProductIconKey;
   brief: string;
   dos: string[];
   donts: string[];
@@ -25,7 +26,7 @@ const briefs: Brief[] = [
     campaignId: 51,
     businessName: 'Mumbai Ethnic Wear',
     product: 'Printed Cotton Kurti',
-    productIcon: '👗',
+    productIcon: 'fashion',
     brief: 'Create a 30-second reel showing 3 ways to style our Printed Cotton Kurti for college and casual outings. Showcase the fabric quality and comfort. Focus on relatable, everyday styling that resonates with college students and young working professionals.',
     dos: [
       'Show the kurti in natural daylight',
@@ -47,7 +48,7 @@ const briefs: Brief[] = [
     campaignId: 48,
     businessName: 'Home Essentials',
     product: 'Handwoven Table Runner',
-    productIcon: '🏠',
+    productIcon: 'home_living',
     brief: 'Create a home styling video showcasing our Handwoven Table Runner in a dining setup. Highlight the artisan craftsmanship and traditional patterns. Show how it transforms a regular dining table into something special.',
     dos: [
       'Feature the table runner in a well-lit dining area',
@@ -69,7 +70,7 @@ const briefs: Brief[] = [
     campaignId: 45,
     businessName: 'Kerala Spices',
     product: 'Organic Spice Kit',
-    productIcon: '☕',
+    productIcon: 'food_bev',
     brief: 'Create a cooking video using spices from our Organic Spice Kit. Make a traditional Kerala dish and highlight the freshness and aroma. Show the packaging and individual spices before using them.',
     dos: [
       'Start with unboxing the spice kit',
@@ -146,8 +147,8 @@ export function CreatorBriefs() {
                 {/* Header */}
                 <div className="flex items-start justify-between mb-6">
                   <div className="flex items-center gap-4">
-                    <div className="w-14 h-14 rounded-xl bg-white/5 flex items-center justify-center text-3xl">
-                      {brief.productIcon}
+                    <div className="w-14 h-14 rounded-xl bg-white/5 flex items-center justify-center">
+                      {renderProductIcon(brief.productIcon, 'w-8 h-8 text-text-secondary')}
                     </div>
                     <div>
                       <div className="flex items-center gap-2 mb-1">

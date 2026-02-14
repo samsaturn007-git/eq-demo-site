@@ -2,6 +2,7 @@
 
 import { useState, useRef, useEffect } from "react";
 import { useApp } from "@/context/AppContext";
+import { renderNotificationIcon } from "@/lib/domain-icons";
 import {
   Search,
   Bell,
@@ -13,7 +14,7 @@ import {
   Sun,
   Moon,
   TrendingUp,
-} from "lucide-react";
+} from "@/lib/icons";
 
 export function TopBar() {
   const { notifications, markNotificationRead, markAllNotificationsRead, theme, toggleTheme, setCurrentPage } =
@@ -207,9 +208,9 @@ export function TopBar() {
 
                       <div className="flex items-start gap-4">
                         <div
-                          className={`w-10 h-10 rounded-xl flex items-center justify-center text-lg shrink-0 ${!notification.read ? "bg-accent-primary/10" : "bg-bg-tertiary"}`}
+                          className={`w-10 h-10 rounded-xl flex items-center justify-center shrink-0 ${!notification.read ? "bg-accent-primary/10" : "bg-bg-tertiary"}`}
                         >
-                          {notification.icon}
+                          {renderNotificationIcon(notification.icon, "w-5 h-5 text-text-secondary")}
                         </div>
                         <div className="flex-1 min-w-0">
                           <p

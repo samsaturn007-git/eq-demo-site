@@ -3407,3 +3407,133 @@
 :root.light .bg-indigo-500\/10 {
     background: rgba(79, 70, 229, 0.08) !important;
 }
+
+/* ==========================================
+   AI MODE LIGHT MODE SCOPED FIXES
+   Ensures readable text and clear surfaces for AI mode shell
+   ========================================== */
+
+.light [data-ai-mode-shell],
+:root.light [data-ai-mode-shell] {
+    background:
+        radial-gradient(circle at top left, rgba(219, 0, 112, 0.06), transparent 40%),
+        radial-gradient(circle at 80% 0%, rgba(37, 99, 235, 0.05), transparent 35%),
+        #ffffff;
+}
+
+.light [data-ai-main-sidebar],
+:root.light [data-ai-main-sidebar] {
+    background: rgba(252, 252, 253, 0.98) !important;
+    border-color: rgba(15, 23, 42, 0.08) !important;
+}
+
+.light [data-ai-mode-header],
+:root.light [data-ai-mode-header] {
+    background: rgba(255, 255, 255, 0.94) !important;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-color: rgba(15, 23, 42, 0.1) !important;
+}
+
+.light [data-ai-mode-shell] .text-text-muted,
+:root.light [data-ai-mode-shell] .text-text-muted {
+    color: #667085 !important;
+}
+
+.light [data-ai-mode-shell] .text-text-secondary,
+:root.light [data-ai-mode-shell] .text-text-secondary {
+    color: #334155 !important;
+}
+
+.light [data-ai-mode-shell] .text-text-primary,
+:root.light [data-ai-mode-shell] .text-text-primary {
+    color: #0f172a !important;
+}
+
+.light [data-ai-launch-hero],
+:root.light [data-ai-launch-hero] {
+    background:
+        linear-gradient(180deg, rgba(255, 255, 255, 0.96), rgba(248, 250, 252, 0.96)),
+        #ffffff !important;
+    border-color: rgba(15, 23, 42, 0.08) !important;
+    box-shadow: 0 8px 28px rgba(15, 23, 42, 0.06);
+}
+
+.light [data-ai-launch-card],
+:root.light [data-ai-launch-card] {
+    background: rgba(255, 255, 255, 0.95) !important;
+    border-color: rgba(15, 23, 42, 0.08) !important;
+    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+}
+
+.light [data-ai-launch-card]:hover,
+:root.light [data-ai-launch-card]:hover {
+    border-color: rgba(15, 23, 42, 0.15) !important;
+    box-shadow: 0 8px 22px rgba(15, 23, 42, 0.08);
+}
+
+.light [data-ai-input-shell],
+:root.light [data-ai-input-shell] {
+    background: rgba(255, 255, 255, 0.96) !important;
+    border-color: rgba(15, 23, 42, 0.1) !important;
+    box-shadow: 0 10px 28px rgba(15, 23, 42, 0.07);
+}
+
+.light [data-ai-input-shell] textarea[data-testid="ai-input"],
+:root.light [data-ai-input-shell] textarea[data-testid="ai-input"] {
+    background: #f8fafc !important;
+    border-color: rgba(15, 23, 42, 0.12) !important;
+    color: #0f172a !important;
+}
+
+.light [data-ai-input-shell] textarea[data-testid="ai-input"]::placeholder,
+:root.light [data-ai-input-shell] textarea[data-testid="ai-input"]::placeholder {
+    color: #64748b !important;
+}
+
+.light [data-ai-input-shell] textarea[data-testid="ai-input"]:focus,
+:root.light [data-ai-input-shell] textarea[data-testid="ai-input"]:focus {
+    background: #ffffff !important;
+    border-color: rgba(219, 0, 112, 0.35) !important;
+    box-shadow: 0 0 0 3px rgba(219, 0, 112, 0.1) !important;
+}
+
+.light [data-chat-bar],
+:root.light [data-chat-bar] {
+    background: rgba(255, 255, 255, 0.96) !important;
+    border-color: rgba(15, 23, 42, 0.08) !important;
+}
+
+.light [data-light-sidebar],
+:root.light [data-light-sidebar] {
+    background: rgba(248, 250, 252, 0.98) !important;
+    border-color: rgba(15, 23, 42, 0.08) !important;
+}
+
+.light [data-ai-mode-chat] .bg-bg-tertiary,
+:root.light [data-ai-mode-chat] .bg-bg-tertiary {
+    background: #f3f4f6 !important;
+}
+
+.light [data-ai-mode-chat] .border-border,
+:root.light [data-ai-mode-chat] .border-border {
+    border-color: rgba(15, 23, 42, 0.1) !important;
+}
+
+.light [data-ai-mode-chat] .border-border\/30,
+:root.light [data-ai-mode-chat] .border-border\/30 {
+    border-color: rgba(15, 23, 42, 0.12) !important;
+}
+
+.light [data-ai-mode-chat] .border-border\/50,
+:root.light [data-ai-mode-chat] .border-border\/50 {
+    border-color: rgba(15, 23, 42, 0.14) !important;
+}
+
+.light [data-ai-mode-chat] .message-bubble-ai,
+:root.light [data-ai-mode-chat] .message-bubble-ai {
+    background: #ffffff !important;
+    border-color: rgba(15, 23, 42, 0.1) !important;
+    color: #0f172a !important;
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05);
+}

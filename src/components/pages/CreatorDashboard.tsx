@@ -8,29 +8,40 @@ import { Modal } from '@/components/Modal';
 import { useApp } from '@/context/AppContext';
 import { creatorEarnings } from '@/data/analytics';
 import { campaigns } from '@/data/campaigns';
-import { Wallet, Briefcase, CheckCircle, Star, TrendingUp, Calendar, ArrowRight, Check, X } from 'lucide-react';
+import { renderProductIcon, type ProductIconKey } from '@/lib/domain-icons';
+import { Wallet, Briefcase, CheckCircle, Star, TrendingUp, Calendar, ArrowRight, Check, X } from "@/lib/icons";
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, CartesianGrid } from 'recharts';
 
 interface Opportunity {
   id: number;
   businessName: string;
   product: string;
-  productIcon: string;
+  productIcon: ProductIconKey;
   category: string;
   estimatedEarning: number;
   matchScore: number;
   deadline: string;
 }
 
+interface ActiveCollab {
+  id: number;
+  businessName: string;
+  product: string;
+  productIcon: ProductIconKey;
+  progress: number;
+  earning: number;
+  status: string;
+}
+
 const opportunities: Opportunity[] = [
-  { id: 1, businessName: 'Mumbai Ethnic Wear', product: 'Printed Cotton Kurti', productIcon: '👗', category: 'Fashion', estimatedEarning: 2500, matchScore: 94, deadline: '5 days left' },
-  { id: 2, businessName: 'Brew Masters', product: 'Artisan Coffee Blend', productIcon: '☕', category: 'Food & Bev', estimatedEarning: 1800, matchScore: 88, deadline: '3 days left' },
+  { id: 1, businessName: 'Mumbai Ethnic Wear', product: 'Printed Cotton Kurti', productIcon: 'fashion', category: 'Fashion', estimatedEarning: 2500, matchScore: 94, deadline: '5 days left' },
+  { id: 2, businessName: 'Brew Masters', product: 'Artisan Coffee Blend', productIcon: 'food_bev', category: 'Food & Bev', estimatedEarning: 1800, matchScore: 88, deadline: '3 days left' },
 ];
 
-const activeCollabs = [
-  { id: 51, businessName: 'Mumbai Ethnic Wear', product: 'Ethnic Fusion Dress', productIcon: '👗', progress: 65, earning: 3200, status: 'Content Posted' },
-  { id: 48, businessName: 'Home Essentials', product: 'Handwoven Table Runner', productIcon: '🏠', progress: 42, earning: 1800, status: 'Creating Content' },
-  { id: 45, businessName: 'Kerala Spices', product: 'Organic Spice Kit', productIcon: '☕', progress: 78, earning: 2100, status: 'Content Posted' },
+const activeCollabs: ActiveCollab[] = [
+  { id: 51, businessName: 'Mumbai Ethnic Wear', product: 'Ethnic Fusion Dress', productIcon: 'fashion', progress: 65, earning: 3200, status: 'Content Posted' },
+  { id: 48, businessName: 'Home Essentials', product: 'Handwoven Table Runner', productIcon: 'home_living', progress: 42, earning: 1800, status: 'Creating Content' },
+  { id: 45, businessName: 'Kerala Spices', product: 'Organic Spice Kit', productIcon: 'food_bev', progress: 78, earning: 2100, status: 'Content Posted' },
 ];
 
 export function CreatorDashboard() {
@@ -132,8 +143,8 @@ export function CreatorDashboard() {
                     style={{ animationDelay: `${index * 100}ms` }}
                   >
                     <div className="flex items-center gap-4">
-                      <div className="w-12 h-12 rounded-xl bg-white/5 flex items-center justify-center text-2xl">
-                        {opp.productIcon}
+                      <div className="w-12 h-12 rounded-xl bg-white/5 flex items-center justify-center">
+                        {renderProductIcon(opp.productIcon, 'w-6 h-6 text-text-secondary')}
                       </div>
                       <div className="flex-1">
                         <h3 className="font-medium text-white">{opp.product}</h3>
@@ -199,8 +210,8 @@ export function CreatorDashboard() {
                     style={{ animationDelay: `${index * 100}ms` }}
                   >
                     <div className="flex items-center gap-4">
-                      <div className="w-10 h-10 rounded-lg bg-white/5 flex items-center justify-center text-xl">
-                        {collab.productIcon}
+                      <div className="w-10 h-10 rounded-lg bg-white/5 flex items-center justify-center">
+                        {renderProductIcon(collab.productIcon, 'w-5 h-5 text-text-secondary')}
                       </div>
                       <div className="flex-1">
                         <div className="flex items-center gap-2 mb-1">

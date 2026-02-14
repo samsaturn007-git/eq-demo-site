@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useEffect } from 'react';
-import { BarChart3 } from 'lucide-react';
+import { BarChart3 } from "@/lib/icons";
 
 const thinkingStages = [
   'Analyzing your data',

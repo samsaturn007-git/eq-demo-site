@@ -8,7 +8,7 @@ import {
   TrendingDown,
   ArrowUpRight,
   ArrowDownRight,
-} from "lucide-react";
+} from "@/lib/icons";
 
 interface StatCardProps {
   title: string;

@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import Image from "next/image";
 import { StatCard } from "@/components/StatCard";
 import { StatCardSkeleton, ChartSkeleton } from "@/components/Skeleton";
+import { renderPredictionIcon } from "@/lib/domain-icons";
 import {
   revenueData,
   salesByCategory,
@@ -27,7 +28,7 @@ import {
   Zap,
   ArrowUpRight,
   Download,
-} from "lucide-react";
+} from "@/lib/icons";
 import {
   AreaChart,
   Area,
@@ -545,7 +546,7 @@ export function Analytics() {
                 className="group p-5 rounded-xl bg-bg-secondary/80 border border-border hover:border-accent-primary/30 transition-all duration-300 hover:-translate-y-1"
               >
                 <div className="flex items-start gap-3 mb-4">
-                  <span className="text-3xl">{prediction.icon}</span>
+                  <span>{renderPredictionIcon(prediction.icon, "w-8 h-8 text-accent-primary")}</span>
                   <div>
                     <h4 className="font-semibold text-text-primary text-sm group-hover:text-accent-primary transition-colors">
                       {prediction.title}

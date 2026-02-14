@@ -11,6 +11,7 @@ import {
 import { ConversationSkeleton } from "@/components/Skeleton";
 import { TypingIndicator } from "@/components/TypingIndicator";
 import { useRandomInterval } from "@/hooks/useAutoUpdate";
+import { renderProductIcon } from "@/lib/domain-icons";
 import {
   Search,
   Phone,
@@ -26,7 +27,7 @@ import {
   Filter,
   MoreHorizontal,
   Zap,
-} from "lucide-react";
+} from "@/lib/icons";
 
 const suggestedQuestions = [
   "Size available hai?",
@@ -109,7 +110,7 @@ export function Conversations() {
 
     const lowerText = text.toLowerCase();
     let aiResponseText =
-      "Main aapki help kar sakta hoon! Aur kuch jaan na hai toh puchiye 😊";
+      "Main aapki help kar sakta hoon! Aur kuch jaan na hai toh puchiye.";
 
     for (const [key, value] of Object.entries(aiResponses)) {
       if (lowerText.includes(key.toLowerCase())) {
@@ -274,7 +275,10 @@ export function Conversations() {
                       </div>
                       <div className="flex items-center gap-2 mb-2">
                         <span className="text-xs px-2 py-1 bg-bg-tertiary rounded-lg text-text-secondary">
-                          {conversation.productIcon} {conversation.product}
+                          <span className="inline-flex items-center gap-1.5">
+                            {renderProductIcon(conversation.productIcon, "w-3.5 h-3.5")}
+                            {conversation.product}
+                          </span>
                         </span>
                         {conversation.aiHandled && (
                           <span className="flex items-center gap-1 text-xs px-2 py-1 bg-cyan-500/10 text-cyan-400 rounded-lg border border-cyan-500/20">
@@ -332,7 +336,7 @@ export function Conversations() {
                 </h2>
                 <div className="flex items-center gap-3 text-xs text-text-secondary">
                   <span className="flex items-center gap-1">
-                    {selectedConversation.productIcon}{" "}
+                    {renderProductIcon(selectedConversation.productIcon, "w-3.5 h-3.5")}{" "}
                     {selectedConversation.product}
                   </span>
                   <span className="w-1 h-1 rounded-full bg-text-muted" />

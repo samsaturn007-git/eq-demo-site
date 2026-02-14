@@ -4,7 +4,7 @@ import { hashPassword } from '../src/lib/auth';
 const prisma = new PrismaClient();
 
 async function main() {
-  console.log('🌱 Starting database seed...');
+  console.log(' Starting database seed...');
 
   // Create demo business users
   const businessUser = await prisma.user.create({
@@ -24,7 +24,7 @@ async function main() {
     },
   });
 
-  console.log('✅ Created business user:', businessUser.email);
+  console.log(' Created business user:', businessUser.email);
 
   // Create products for business user
   const products = await Promise.all([
@@ -92,7 +92,7 @@ async function main() {
     }),
   ]);
 
-  console.log(`✅ Created ${products.length} products`);
+  console.log(` Created ${products.length} products`);
 
   // Create creator users
   const creators = await Promise.all([
@@ -114,7 +114,7 @@ async function main() {
             averageViews: 6000,
             totalEarnings: 245000,
             monthlyEarnings: 45000,
-            bio: 'Fashion influencer | Sustainable style advocate | Mumbai 📍',
+            bio: 'Fashion influencer | Sustainable style advocate | Mumbai ',
             categories: ['Fashion', 'Lifestyle', 'Beauty'],
             contentStyle: ['lifestyle', 'educational', 'behind-the-scenes'],
             status: 'ACTIVE',
@@ -151,7 +151,7 @@ async function main() {
             averageViews: 4500,
             totalEarnings: 182000,
             monthlyEarnings: 32000,
-            bio: 'Lifestyle creator | Tech enthusiast | Delhi NCR 🌆',
+            bio: 'Lifestyle creator | Tech enthusiast | Delhi NCR ',
             categories: ['Lifestyle', 'Tech', 'Fashion'],
             contentStyle: ['educational', 'entertainment', 'reviews'],
             status: 'ACTIVE',
@@ -188,7 +188,7 @@ async function main() {
             averageViews: 9500,
             totalEarnings: 312000,
             monthlyEarnings: 58000,
-            bio: 'Beauty & skincare expert | Natural beauty advocate | Bangalore ✨',
+            bio: 'Beauty & skincare expert | Natural beauty advocate | Bangalore ',
             categories: ['Beauty', 'Skincare', 'Lifestyle'],
             contentStyle: ['educational', 'tutorials', 'reviews'],
             status: 'ACTIVE',
@@ -209,7 +209,7 @@ async function main() {
     }),
   ]);
 
-  console.log(`✅ Created ${creators.length} creator users with profiles`);
+  console.log(` Created ${creators.length} creator users with profiles`);
 
   // Create campaigns
   const campaign = await prisma.campaign.create({
@@ -233,7 +233,7 @@ async function main() {
     },
   });
 
-  console.log('✅ Created campaign:', campaign.name);
+  console.log(' Created campaign:', campaign.name);
 
   // Create creator matches
   const creatorProfiles = await prisma.creatorProfile.findMany({
@@ -260,7 +260,7 @@ async function main() {
     )
   );
 
-  console.log(`✅ Created ${matches.length} creator matches`);
+  console.log(` Created ${matches.length} creator matches`);
 
   // Create campaign-creator relationship
   const campaignCreator = await prisma.campaignCreator.create({
@@ -276,7 +276,7 @@ async function main() {
     },
   });
 
-  console.log('✅ Created campaign-creator relationship');
+  console.log(' Created campaign-creator relationship');
 
   // Create conversations with AI-powered responses
   const conversations = await Promise.all([
@@ -298,7 +298,7 @@ async function main() {
             },
             {
               sender: 'AI',
-              content: 'Haan! Handwoven Silk Kurta available hai. Price is ₹2,499 and we have 25 pieces in stock. Chahiye? 😊',
+              content: 'Haan! Handwoven Silk Kurta available hai. Price is ₹2,499 and we have 25 pieces in stock. Chahiye? ',
               confidence: 92,
               intent: 'inquiry',
             },
@@ -308,7 +308,7 @@ async function main() {
             },
             {
               sender: 'AI',
-              content: 'Bilkul! L size available hai. Mumbai mein delivery 2-3 days mein ho jayegi. Order karu? 🎉',
+              content: 'Bilkul! L size available hai. Mumbai mein delivery 2-3 days mein ho jayegi. Order karu? ',
               confidence: 90,
               intent: 'availability',
             },
@@ -334,7 +334,7 @@ async function main() {
             },
             {
               sender: 'AI',
-              content: 'Yes! Yeh saree 100% organic cotton se bani hai with natural dyes. GOTS certified hai. Very comfortable aur eco-friendly! ₹1,899 only 💚',
+              content: 'Yes! Yeh saree 100% organic cotton se bani hai with natural dyes. GOTS certified hai. Very comfortable aur eco-friendly! ₹1,899 only ',
               confidence: 88,
               intent: 'inquiry',
             },
@@ -344,7 +344,7 @@ async function main() {
     }),
   ]);
 
-  console.log(`✅ Created ${conversations.length} conversations with messages`);
+  console.log(` Created ${conversations.length} conversations with messages`);
 
   // Create orders
   const orders = await Promise.all([
@@ -388,7 +388,7 @@ async function main() {
     }),
   ]);
 
-  console.log(`✅ Created ${orders.length} orders`);
+  console.log(` Created ${orders.length} orders`);
 
   // Create earnings for creator
   const earnings = await Promise.all(
@@ -406,7 +406,7 @@ async function main() {
     )
   );
 
-  console.log(`✅ Created ${earnings.length} earnings records`);
+  console.log(` Created ${earnings.length} earnings records`);
 
   // Create notifications
   const notifications = await Promise.all([
@@ -414,7 +414,7 @@ async function main() {
       data: {
         userId: businessUser.id,
         type: 'SALE',
-        title: 'New Sale! 🎉',
+        title: 'New Sale! ',
         message: 'Anjali Reddy purchased Handwoven Silk Kurta for ₹2,499',
         icon: 'shopping-bag',
         isRead: false,
@@ -442,7 +442,7 @@ async function main() {
     }),
   ]);
 
-  console.log(`✅ Created ${notifications.length} notifications`);
+  console.log(` Created ${notifications.length} notifications`);
 
   // Create analytics data
   const analyticsData = await Promise.all(
@@ -470,7 +470,7 @@ async function main() {
     })
   );
 
-  console.log(`✅ Created ${analyticsData.length} days of analytics data`);
+  console.log(` Created ${analyticsData.length} days of analytics data`);
 
   // Create AI insights
   const insights = await Promise.all([
@@ -478,7 +478,7 @@ async function main() {
       data: {
         userId: businessUser.id,
         type: 'trending_product',
-        title: 'Handwoven Silk Kurta Trending 📈',
+        title: 'Handwoven Silk Kurta Trending ',
         description: 'Your Handwoven Silk Kurta has 3x higher engagement than usual. Consider increasing inventory!',
         confidence: 87,
         data: { productId: products[0].id, growth: '300%' },
@@ -488,7 +488,7 @@ async function main() {
       data: {
         userId: businessUser.id,
         type: 'creator_match',
-        title: 'High-Value Creator Available 🌟',
+        title: 'High-Value Creator Available ',
         description: 'Priya Desai (156K followers) is a great match for your beauty products. 94% compatibility score!',
         confidence: 94,
         data: { creatorId: creatorProfiles[2].id },
@@ -498,7 +498,7 @@ async function main() {
       data: {
         userId: businessUser.id,
         type: 'seasonal_trend',
-        title: 'Festive Season Approaching 🎊',
+        title: 'Festive Season Approaching ',
         description: 'Start festive campaigns 6 weeks early for maximum impact. Historical data shows 2.5x higher sales.',
         confidence: 92,
         data: { seasonalBoost: '250%', recommendedStartDate: '2024-08-15' },
@@ -506,10 +506,10 @@ async function main() {
     }),
   ]);
 
-  console.log(`✅ Created ${insights.length} AI insights`);
+  console.log(` Created ${insights.length} AI insights`);
 
-  console.log('\n🎉 Database seeded successfully!');
-  console.log('\n📊 Summary:');
+  console.log('\n Database seeded successfully!');
+  console.log('\n Summary:');
   console.log(`  - ${creators.length + 1} Users (1 business, ${creators.length} creators)`);
   console.log(`  - ${products.length} Products`);
   console.log(`  - 1 Campaign`);
@@ -519,14 +519,14 @@ async function main() {
   console.log(`  - ${notifications.length} Notifications`);
   console.log(`  - 30 Days of Analytics`);
   console.log(`  - ${insights.length} AI Insights`);
-  console.log('\n🔑 Demo Credentials:');
+  console.log('\n Demo Credentials:');
   console.log('  Business User: demo@business.com / demo123');
   console.log('  Creator User: sneha@creator.com / creator123');
 }
 
 main()
   .catch((e) => {
-    console.error('❌ Seeding error:', e);
+    console.error(' Seeding error:', e);
     process.exit(1);
   })
   .finally(async () => {

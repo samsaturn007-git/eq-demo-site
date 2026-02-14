@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from "react";
 import { useApp } from "@/context/AppContext";
-import Image from "next/image";
+import { Logo } from "@/components/Logo";
 import {
   Mail,
   Lock,
@@ -14,7 +14,7 @@ import {
   CheckCircle2,
   Sun,
   Moon,
-} from "lucide-react";
+} from "@/lib/icons";
 
 export function Login() {
   const { login, isLoading, theme, toggleTheme } = useApp();
@@ -85,28 +85,12 @@ export function Login() {
           <div
             className={`transition-all duration-700 ${mounted ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"}`}
           >
-            <div className="flex items-center gap-4 mb-16">
-              <div className="relative group">
-                <div className="absolute inset-0 rounded-2xl bg-gradient-to-r from-pink-500 to-orange-500 blur-xl opacity-50 group-hover:opacity-75 transition-opacity duration-300" />
-                <Image
-                  src="/images/eq_image.jpeg"
-                  alt="Equator"
-                  width={64}
-                  height={64}
-                  className="relative rounded-2xl object-cover shadow-2xl ring-2 ring-white/10"
-                  priority
-                />
-              </div>
-              <div>
-                <Image
-                  src="/images/eq_long_logo.jpeg"
-                  alt="Equator"
-                  width={140}
-                  height={40}
-                  className="object-contain"
-                  priority
-                />
-              </div>
+            <div className="mb-16">
+              <Logo
+                variant="full"
+                size="xl"
+                className="h-14 w-auto object-contain"
+              />
             </div>
           </div>
 
@@ -182,24 +166,10 @@ export function Login() {
           <div data-login-card="" className="relative bg-slate-900/80 backdrop-blur-xl rounded-3xl p-8 sm:p-10 border border-white/10 shadow-2xl">
             {/* Mobile Logo */}
             <div className="lg:hidden flex flex-col items-center mb-10">
-              <div className="relative mb-4 group">
-                <div className="absolute inset-0 rounded-2xl bg-gradient-to-r from-pink-500 to-orange-500 blur-xl opacity-50 group-hover:opacity-75 transition-opacity duration-300" />
-                <Image
-                  src="/images/eq_image.jpeg"
-                  alt="Equator"
-                  width={72}
-                  height={72}
-                  className="relative rounded-2xl object-cover shadow-2xl ring-2 ring-white/10"
-                  priority
-                />
-              </div>
-              <Image
-                src="/images/eq_long_logo.jpeg"
-                alt="Equator"
-                width={160}
-                height={46}
-                className="object-contain mb-3"
-                priority
+              <Logo
+                variant="full"
+                size="lg"
+                className="h-12 w-auto object-contain mb-3"
               />
               <p className="text-slate-400 text-sm font-medium">
                 Sign in to continue

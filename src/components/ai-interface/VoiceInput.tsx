@@ -1,7 +1,7 @@
 'use client';
 
 import { useState, useRef, useCallback, useEffect } from 'react';
-import { Mic, MicOff, X } from 'lucide-react';
+import { Mic, MicOff, X } from "@/lib/icons";
 import { useApp } from '@/context/AppContext';
 
 interface VoiceInputProps {

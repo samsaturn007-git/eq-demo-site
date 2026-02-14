@@ -6,6 +6,7 @@ import { avatarColors } from "@/data/creators";
 import { Skeleton } from "@/components/Skeleton";
 import { Modal } from "@/components/Modal";
 import { useApp } from "@/context/AppContext";
+import { renderProductIcon } from "@/lib/domain-icons";
 import {
   Plus,
   Calendar,
@@ -25,7 +26,7 @@ import {
   Filter,
   MoreHorizontal,
   Zap,
-} from "lucide-react";
+} from "@/lib/icons";
 
 type FilterStatus = "all" | "Running" | "Completed" | "Upcoming";
 
@@ -184,12 +185,12 @@ export function Campaigns() {
                   {/* Campaign ID & Product */}
                   <div className="flex items-center gap-4 flex-1">
                     <div
-                      className="relative w-14 h-14 rounded-xl flex items-center justify-center text-3xl transition-transform duration-300 group-hover:scale-110"
+                      className="relative w-14 h-14 rounded-xl flex items-center justify-center transition-transform duration-300 group-hover:scale-110"
                       style={{
                         backgroundColor: `${statusColors[campaign.status]}15`,
                       }}
                     >
-                      {campaign.productIcon}
+                      {renderProductIcon(campaign.productIcon, "w-8 h-8 text-text-primary")}
                       {campaign.status === "Running" && (
                         <div className="absolute -bottom-1 -right-1 w-5 h-5 rounded-full bg-emerald-500 border-2 border-bg-primary flex items-center justify-center">
                           <Play className="w-2.5 h-2.5 text-white fill-white" />
@@ -326,12 +327,12 @@ export function Campaigns() {
             {/* Header */}
             <div className="flex items-start gap-5 mb-8">
               <div
-                className="w-20 h-20 rounded-2xl flex items-center justify-center text-4xl shadow-lg"
+                className="w-20 h-20 rounded-2xl flex items-center justify-center shadow-lg"
                 style={{
                   backgroundColor: `${statusColors[selectedCampaign.status]}15`,
                 }}
               >
-                {selectedCampaign.productIcon}
+                {renderProductIcon(selectedCampaign.productIcon, "w-10 h-10 text-text-primary")}
               </div>
               <div className="flex-1">
                 <h2 className="text-2xl font-bold text-white font-display mb-2">

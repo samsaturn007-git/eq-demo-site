@@ -21,7 +21,7 @@ import {
   Globe,
   Zap,
   ArrowUpRight,
-} from "lucide-react";
+} from "@/lib/icons";
 
 type SettingsSection =
   | "profile"

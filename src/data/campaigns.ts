@@ -1,7 +1,9 @@
+import type { ProductIconKey } from "@/lib/domain-icons";
+
 export interface Campaign {
   id: number;
   productName: string;
-  productIcon: string;
+  productIcon: ProductIconKey;
   creatorName: string;
   creatorAvatar: string;
   status: 'Running' | 'Completed' | 'Upcoming';
@@ -21,7 +23,7 @@ export const campaigns: Campaign[] = [
   {
     id: 51,
     productName: 'Printed Cotton Kurti',
-    productIcon: '👗',
+    productIcon: 'fashion',
     creatorName: 'Ananya Shah',
     creatorAvatar: 'AS',
     status: 'Running',
@@ -39,7 +41,7 @@ export const campaigns: Campaign[] = [
   {
     id: 50,
     productName: 'Artisan Coffee Blend',
-    productIcon: '☕',
+    productIcon: 'food_bev',
     creatorName: 'Aisha Khan',
     creatorAvatar: 'AK',
     status: 'Running',
@@ -57,7 +59,7 @@ export const campaigns: Campaign[] = [
   {
     id: 49,
     productName: 'Natural Lip Butter',
-    productIcon: '✨',
+    productIcon: 'beauty',
     creatorName: 'Sneha Mehta',
     creatorAvatar: 'SM',
     status: 'Completed',
@@ -75,7 +77,7 @@ export const campaigns: Campaign[] = [
   {
     id: 48,
     productName: 'Handwoven Table Runner',
-    productIcon: '🏠',
+    productIcon: 'home_living',
     creatorName: 'Kavita Sharma',
     creatorAvatar: 'KS',
     status: 'Running',
@@ -93,7 +95,7 @@ export const campaigns: Campaign[] = [
   {
     id: 47,
     productName: 'Ayurvedic Face Oil',
-    productIcon: '🧘',
+    productIcon: 'wellness',
     creatorName: 'Divya Nair',
     creatorAvatar: 'DN',
     status: 'Completed',
@@ -111,7 +113,7 @@ export const campaigns: Campaign[] = [
   {
     id: 46,
     productName: 'Ceramic Mug Set',
-    productIcon: '🏠',
+    productIcon: 'home_living',
     creatorName: 'Kavita Sharma',
     creatorAvatar: 'KS',
     status: 'Upcoming',
@@ -129,7 +131,7 @@ export const campaigns: Campaign[] = [
   {
     id: 45,
     productName: 'Organic Spice Kit',
-    productIcon: '☕',
+    productIcon: 'food_bev',
     creatorName: 'Meera Joshi',
     creatorAvatar: 'MJ',
     status: 'Running',

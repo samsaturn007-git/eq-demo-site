@@ -2,7 +2,7 @@
 
 import { useMemo } from 'react';
 import Image from 'next/image';
-import { User, Shield, Copy, Check, ThumbsUp, ThumbsDown, Share2, Sparkles } from 'lucide-react';
+import { User, Shield, Copy, Check, ThumbsUp, ThumbsDown, Share2, Sparkles } from "@/lib/icons";
 import { useState } from 'react';
 import type { AIMessage } from '@/context/AppContext';
 
