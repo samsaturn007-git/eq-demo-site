@@ -4,3 +4,7 @@ node_modules
 
 /src/generated/prisma
 .next/
+
+.DS_Store
+__pycache__/
+*.tsbuildinfo
